@@ -79,6 +79,10 @@ func TestReplaceWithLiveLinks(t *testing.T) {
 		{"[a](./preface.md)", "", "", "[a](" + repoAddress + "main/preface.md)"},
 		{"[a](./heap_sort.go)", "heap", "", "[a](" + repoAddress + "main/heap/heap_sort.go)"},
 		{"[a](../tree)", "heap", "v1", "[a](" + repoAddress + "v1/tree)"},
+		{"![a](.github/a.png)", "", "", "![a](" + rawRepoAddress + "main/.github/a.png)"},
+		{"[![a](./.github/a.svg)](https://go.dev)", "", "refs/tags/v1", "[![a](" + rawRepoAddress + "refs/tags/v1/.github/a.svg)](https://go.dev)"},
+		{"![a](./b.png) and ![c](../d.png)", "heap", "", "![a](" + rawRepoAddress + "main/heap/b.png) and ![c](" + rawRepoAddress + "main/d.png)"},
+		{"![a](https://x.io/a.svg)", "", "", "![a](https://x.io/a.svg)"},
 	}
 
 	for i, test := range tests {

@@ -97,15 +97,21 @@ type Config struct {
 // BuildHTML returns the book as one HTML document, with the page numbers of its table of contents
 // taken from pages, a map of element ID to page number. A nil map leaves room for the page numbers.
 func BuildHTML(conf *Config, pages map[string]int) (string, error) {
+	problemLinks, problemCount, err := problemTargets(conf.Dir)
+	if err != nil {
+		return "", err
+	}
+
 	sources, err := readSources(conf)
 	if err != nil {
 		return "", err
 	}
 
-	data, resolve, err := newBookData(conf, pages == nil)
+	data, err := newBookData(conf, problemCount, pages == nil)
 	if err != nil {
 		return "", err
 	}
+	resolve := linkResolver(conf.Version, problemLinks)
 
 	ids := map[string]int{}
 	var pageCSS strings.Builder
@@ -138,15 +144,10 @@ func BuildHTML(conf *Config, pages map[string]int) (string, error) {
 	return out.String(), nil
 }
 
-func newBookData(conf *Config, pagesPending bool) (*bookData, func(dir, dest string) string, error) {
+func newBookData(conf *Config, problemCount int, pagesPending bool) (*bookData, error) {
 	logo, err := fs.ReadFile(os.DirFS(conf.Dir), logoPath)
 	if err != nil {
-		return nil, nil, fmt.Errorf("error reading logo: %w", err)
-	}
-
-	problemLinks, problemCount, err := problemTargets(conf.Dir)
-	if err != nil {
-		return nil, nil, err
+		return nil, fmt.Errorf("error reading logo: %w", err)
 	}
 
 	data := &bookData{
@@ -162,7 +163,7 @@ func newBookData(conf *Config, pagesPending bool) (*bookData, func(dir, dest str
 		Chapters:     nil,
 		PagesPending: pagesPending,
 	}
-	return data, linkResolver(conf.Version, problemLinks), nil
+	return data, nil
 }
 
 // addChapter renders a chapter, adds it and its sections to the book, and returns the CSS of its pages.

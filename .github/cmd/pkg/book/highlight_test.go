@@ -9,6 +9,8 @@ func TestHighlightGo(t *testing.T) {
 	}{
 		{"", ""},
 		{"x := 1", `x := <span class="num">1</span>`},
+		{"x @ 'a'", `x @ <span class="str">&#39;a&#39;</span>`},
+		{"var f float64 = 1.5", `<span class="kw">var</span> f <span class="typ">float64</span> = <span class="num">1.5</span>`},
 		{`func f() string { return "a<b" }`, `<span class="kw">func</span> <span class="fn">f</span>() <span class="typ">string</span> { <span class="kw">return</span> <span class="str">&#34;a&lt;b&#34;</span> }`},
 		{"// note\nlen(nil)", "<span class=\"com\">// note</span>\n<span class=\"bi\">len</span>(<span class=\"con\">nil</span>)"},
 		{"/*\nA\n*/", "<span class=\"doc\">/*</span>\n<span class=\"doc\">A</span>\n<span class=\"doc\">*/</span>"},

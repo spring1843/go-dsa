@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"log"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -21,13 +22,18 @@ type ParseConf struct {
 }
 
 const (
-	repoAddress = "https://github.com/spring1843/go-dsa/tree/"
-	mainBranch  = "main"
+	repoAddress    = "https://github.com/spring1843/go-dsa/tree/"
+	rawRepoAddress = "https://raw.githubusercontent.com/spring1843/go-dsa/"
+	mainBranch     = "main"
 )
 
 var errNoRehearsalSection = errors.New("no rehearsal section found")
 
-var rehearsalRegex = regexp.MustCompile(`(?s)(## Rehearsal\n.*?)(\n##|\z)`)
+var (
+	rehearsalRegex = regexp.MustCompile(`(?s)(## Rehearsal\n.*?)(\n##|\z)`)
+	// localImageRegex matches an image whose path is relative, such as ![alt](./a.png) or ![alt](.github/a.png).
+	localImageRegex = regexp.MustCompile(`!\[([^\]]*)\]\(([^):]+)\)`)
+)
 
 // ParseSection returns the README.md of a section with its rehearsal links replaced with code.
 func ParseSection(conf *ParseConf) (string, error) {
@@ -72,13 +78,18 @@ func replaceRehearsal(input string, conf *ParseConf) (string, error) {
 }
 
 // ReplaceWithLiveLinks replaces the relative links in the input with links to the repo that work.
+// Images link to the raw file, because a link to the file viewer does not display as an image.
 func ReplaceWithLiveLinks(input, section string, conf *ParseConf) string {
-	repoBase := repoAddress + conf.Version
-	if conf.Version == "" {
-		repoBase = repoAddress + mainBranch
+	ref := conf.Version
+	if ref == "" {
+		ref = mainBranch
 	}
+	repoBase := repoAddress + ref
 
-	output := input
+	output := localImageRegex.ReplaceAllStringFunc(input, func(image string) string {
+		m := localImageRegex.FindStringSubmatch(image)
+		return "![" + m[1] + "](" + rawRepoAddress + ref + "/" + path.Join(section, m[2]) + ")"
+	})
 	currentDir := repoBase + "/"
 	if section != "" {
 		output = strings.ReplaceAll(output, "](../", "]("+repoBase+"/")

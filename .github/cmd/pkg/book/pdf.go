@@ -32,6 +32,8 @@ const maxPageTreeDepth = 32
 var (
 	// ErrChromeNotFound occurs when no Chrome or Chromium executable can be found.
 	ErrChromeNotFound = errors.New("chrome or chromium not found, install one or pass its path with --chrome")
+	// ErrChromeFailed occurs when Chrome exits with an error while printing the book.
+	ErrChromeFailed = errors.New("chrome failed to print the pdf")
 	// ErrInvalidPDF occurs when the page numbers cannot be read from a PDF file.
 	ErrInvalidPDF = errors.New("invalid pdf")
 
@@ -66,6 +68,9 @@ type pdfFile struct {
 	trailer string
 }
 
+// removeAll removes the temporary directory of an export. Tests replace it to simulate a failure.
+var removeAll = os.RemoveAll
+
 // ExportPDF builds the book and prints it to a PDF file with headless Chrome. It prints twice: the
 // first time to find the page of each heading, and the second time with those pages in the contents.
 func ExportPDF(ctx context.Context, conf *Config, opts *PDFOptions) error {
@@ -79,20 +84,20 @@ func ExportPDF(ctx context.Context, conf *Config, opts *PDFOptions) error {
 		return fmt.Errorf("error creating temporary directory: %w", err)
 	}
 	defer func() {
-		if removeErr := os.RemoveAll(tmpDir); removeErr != nil {
+		if removeErr := removeAll(tmpDir); removeErr != nil {
 			log.Printf("Error removing temporary directory: %s", removeErr)
 		}
 	}()
 
-	document, err := printPass(ctx, conf, nil, chrome, tmpDir, opts)
+	document, pdf, err := printPass(ctx, conf, nil, chrome, tmpDir, opts)
 	if err != nil {
 		return err
 	}
 
-	pages, err := readPages(opts.Output)
+	pages, err := destinationPages(pdf)
 	if err != nil {
 		log.Printf("Leaving page numbers out of the contents: %s", err)
-	} else if document, err = printPass(ctx, conf, pages, chrome, tmpDir, opts); err != nil {
+	} else if document, _, err = printPass(ctx, conf, pages, chrome, tmpDir, opts); err != nil {
 		return err
 	}
 
@@ -105,26 +110,20 @@ func ExportPDF(ctx context.Context, conf *Config, opts *PDFOptions) error {
 	return nil
 }
 
-// printPass builds the book with the given page numbers, prints it to the output, and returns its HTML.
-func printPass(ctx context.Context, conf *Config, pages map[string]int, chrome, tmpDir string, opts *PDFOptions) (string, error) {
+// printPass builds the book with the given page numbers, prints it to the output, and returns its HTML and PDF.
+func printPass(ctx context.Context, conf *Config, pages map[string]int, chrome, tmpDir string, opts *PDFOptions) (string, []byte, error) {
 	document, err := BuildHTML(conf, pages)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 
 	htmlPath := filepath.Join(tmpDir, "go-dsa.html")
-	if err := os.WriteFile(htmlPath, []byte(document), 0o600); err != nil {
-		return "", fmt.Errorf("error writing html: %w", err)
+	if err = os.WriteFile(htmlPath, []byte(document), 0o600); err != nil {
+		return "", nil, fmt.Errorf("error writing html: %w", err)
 	}
-	return document, printPDF(ctx, chrome, htmlPath, opts.Output, tmpDir, opts.NoSandbox)
-}
 
-func readPages(pdfPath string) (map[string]int, error) {
-	data, err := os.ReadFile(pdfPath) //nolint:gosec // G304: the path is the output that the person running the command chose.
-	if err != nil {
-		return nil, fmt.Errorf("error reading pdf: %w", err)
-	}
-	return destinationPages(data)
+	pdf, err := printPDF(ctx, chrome, htmlPath, opts.Output, tmpDir, opts.NoSandbox)
+	return document, pdf, err
 }
 
 // FindChrome returns path when it is set, or else the first Chrome or Chromium executable that is found.
@@ -144,12 +143,8 @@ func FindChrome(path string) (string, error) {
 	return "", ErrChromeNotFound
 }
 
-func printPDF(ctx context.Context, chrome, htmlPath, output, tmpDir string, noSandbox bool) error {
-	output, err := filepath.Abs(output)
-	if err != nil {
-		return fmt.Errorf("error finding output path: %w", err)
-	}
-
+// printPDF prints the HTML file to the output with Chrome and returns the PDF that Chrome wrote.
+func printPDF(ctx context.Context, chrome, htmlPath, output, tmpDir string, noSandbox bool) ([]byte, error) {
 	args := []string{
 		"--headless",
 		"--disable-gpu",
@@ -167,15 +162,17 @@ func printPDF(ctx context.Context, chrome, htmlPath, output, tmpDir string, noSa
 	args = append(args, "file://"+strings.ReplaceAll(filepath.ToSlash(htmlPath), " ", "%20"))
 
 	if err := os.Remove(output); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return fmt.Errorf("error removing old pdf: %w", err)
+		return nil, fmt.Errorf("error removing old pdf: %w", err)
 	}
 	if out, err := exec.CommandContext(ctx, chrome, args...).CombinedOutput(); err != nil { //nolint:gosec // G204: the executable is chosen by the person running the command.
-		return fmt.Errorf("error running %s: %w\n%s", chrome, err, out)
+		return nil, fmt.Errorf("%w: %s: %w\n%s", ErrChromeFailed, chrome, err, out)
 	}
-	if _, err := os.Stat(output); err != nil {
-		return fmt.Errorf("chrome did not write the pdf: %w", err)
+
+	pdf, err := os.ReadFile(output) //nolint:gosec // G304: the path is the output that the person running the command chose.
+	if err != nil {
+		return nil, fmt.Errorf("chrome did not write the pdf: %w", err)
 	}
-	return nil
+	return pdf, nil
 }
 
 // destinationPages reads the named destinations of a PDF written by Chrome and returns the page
@@ -245,13 +242,19 @@ func (p *pdfFile) object(id string) string {
 	return string(body)
 }
 
-// unescapeName decodes a #xx escape in a PDF name.
+// unescapeName decodes a #xx escape in a PDF name, which nameEscapeRe guarantees has two hex digits.
 func unescapeName(escaped string) string {
-	b, err := strconv.ParseUint(escaped[1:], 16, 8)
-	if err != nil {
-		return escaped
+	return string(rune(hexValue(escaped[1])<<4 | hexValue(escaped[2])))
+}
+
+func hexValue(digit byte) byte {
+	switch {
+	case digit >= 'a':
+		return digit - 'a' + 10
+	case digit >= 'A':
+		return digit - 'A' + 10
 	}
-	return string(rune(b))
+	return digit - '0'
 }
 
 // readXRef reads the cross-reference table and the trailer of a PDF.
@@ -270,31 +273,31 @@ func readXRef(data []byte) (*pdfFile, error) {
 		return nil, fmt.Errorf("%w: no trailer", ErrInvalidPDF)
 	}
 
+	offsets, err := readOffsets(table)
+	if err != nil {
+		return nil, err
+	}
+	return &pdfFile{data: data, offsets: offsets, trailer: trailer}, nil
+}
+
+// readOffsets returns the byte offset of each object that is in use in a cross-reference table.
+func readOffsets(table string) (map[string]int, error) {
 	offsets := map[string]int{}
 	id := 0
 	for line := range strings.Lines(table) {
 		line = strings.TrimSpace(line)
+		var err error
 		if sub := subsectionRe.FindStringSubmatch(line); sub != nil {
 			id, err = strconv.Atoi(sub[1])
 		} else if entry := entryRe.FindStringSubmatch(line); entry != nil {
-			err = addOffset(offsets, id, entry)
+			if entry[3] == "n" {
+				offsets[strconv.Itoa(id)], err = strconv.Atoi(entry[1])
+			}
 			id++
 		}
 		if err != nil {
 			return nil, fmt.Errorf("%w: %w", ErrInvalidPDF, err)
 		}
 	}
-	return &pdfFile{data: data, offsets: offsets, trailer: trailer}, nil
-}
-
-func addOffset(offsets map[string]int, id int, entry []string) error {
-	if entry[3] != "n" {
-		return nil
-	}
-	offset, err := strconv.Atoi(entry[1])
-	if err != nil {
-		return fmt.Errorf("invalid offset %q: %w", entry[1], err)
-	}
-	offsets[strconv.Itoa(id)] = offset
-	return nil
+	return offsets, nil
 }
