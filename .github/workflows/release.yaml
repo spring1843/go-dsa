@@ -26,6 +26,13 @@ jobs:
       - run: make build
         env:
           VERSION: ${{ github.ref }}
+      - name: Install book fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-sil-charis fonts-inter fonts-jetbrains-mono
+      - run: make pdf
+        env:
+          VERSION: ${{ github.ref }}
+          # The runner prints a local file that this repository generated, so Chrome's sandbox is not needed.
+          PDF_FLAGS: --no-sandbox
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,7 +43,7 @@ jobs:
             * Add your release notes here.
           PRERELEASE: ${{ contains(github.ref, '-') }} # true if it's a pre-release tag
         run: >-
-          gh release create "$GITHUB_REF_NAME" ./bin/go-dsa.md
+          gh release create "$GITHUB_REF_NAME" ./bin/go-dsa.md ./bin/go-dsa.pdf
           --verify-tag
           --title "Release $GITHUB_REF_NAME"
           --notes "$NOTES"

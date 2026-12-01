@@ -29,6 +29,14 @@ func Execute() {
 	exportMDCommand.Flags().String(versionFlag, "", "version of the release")
 
 	rootCmd.AddCommand(exportMDCommand)
+
+	exportPDFCommand.Flags().String(versionFlag, "", "version of the release")
+	exportPDFCommand.Flags().String(outputFlag, "bin/go-dsa.pdf", "path of the PDF file to write")
+	exportPDFCommand.Flags().String(htmlOutputFlag, "", "optional path to also write the HTML that the PDF is printed from")
+	exportPDFCommand.Flags().String(chromeFlag, "", "path to Chrome or Chromium, found automatically or from CHROME_PATH when empty")
+	exportPDFCommand.Flags().Bool(noSandboxFlag, false, "run Chrome without its sandbox, which some CI containers require")
+
+	rootCmd.AddCommand(exportPDFCommand)
 	rootCmd.AddCommand(randomChallengeCommand)
 
 	if err := rootCmd.Execute(); err != nil {
