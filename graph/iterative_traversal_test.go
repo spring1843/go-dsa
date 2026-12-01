@@ -27,6 +27,9 @@ func TestIterativeTraversal(t *testing.T) {
 		{[][]int{{2, 3, 4}, {3}, {4}, {5}, {}}, []int{1, 2, 3, 4, 5}, []int{1, 4, 5, 3, 2}},
 		{[][]int{{2, 3, 4}, {3, 5}, {5}, {3, 5}, {}}, []int{1, 2, 3, 4, 5}, []int{1, 4, 5, 3, 2}},
 		{readmeGraphs["Figure_1_A"], []int{1, 2, 3, 4, 5}, []int{1, 4, 3, 5, 2}},
+		{[][]int{{2}, {1}}, []int{1, 2}, []int{1, 2}},
+		{[][]int{{2}, {3}, {1}}, []int{1, 2, 3}, []int{1, 2, 3}},
+		{[][]int{}, []int{}, []int{}},
 		// {readmeGraphs["Figure_1_B"], []int{1, 2, 3, 4, 5}, []int{1, 4, 5, 3, 2}}, TODO as visited to avoid cycles
 		{readmeGraphs["Figure_1_C"], []int{1, 2, 4, 5}, []int{1, 2, 4, 5}},
 	}

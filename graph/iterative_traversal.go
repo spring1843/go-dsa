@@ -30,16 +30,20 @@ func IterativeTraversal(graph []*Vertex) ([]int, []int) {
 func traverseAllNodes(c container, graph []*Vertex) []int {
 	output := []int{}
 	visited := make(map[*Vertex]struct{})
+	if len(graph) == 0 {
+		return output
+	}
 	c.Push(graph[0])
 
 	for c.Len() != 0 {
 		tmp := c.Pop()
+		if _, ok := visited[tmp]; ok {
+			continue
+		}
+		output = append(output, tmp.Val)
+		visited[tmp] = struct{}{}
 		for _, neighbor := range tmp.Edges {
 			c.Push(neighbor)
-		}
-		if _, ok := visited[tmp]; !ok {
-			output = append(output, tmp.Val)
-			visited[tmp] = struct{}{}
 		}
 	}
 	return output
