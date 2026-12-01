@@ -6,6 +6,11 @@ func ProductOfAllOtherElements(list []int) []int {
 		return list
 	}
 
+	if len(list) == 1 {
+		list[0] = 1
+		return list
+	}
+
 	right := make([]int, len(list))
 
 	product := 1
