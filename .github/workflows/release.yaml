@@ -37,14 +37,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          NOTES: |
-            ## Changes in this release:
-
-            * Add your release notes here.
           PRERELEASE: ${{ contains(github.ref, '-') }} # true if it's a pre-release tag
+        # GitHub writes the notes from the pull requests merged since the previous release, and
+        # links to the full diff between the two tags.
         run: >-
           gh release create "$GITHUB_REF_NAME" ./bin/go-dsa.md ./bin/go-dsa.pdf
           --verify-tag
           --title "Release $GITHUB_REF_NAME"
-          --notes "$NOTES"
+          --generate-notes
           --prerelease="$PRERELEASE"

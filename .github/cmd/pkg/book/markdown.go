@@ -10,11 +10,15 @@ import (
 	"unicode/utf8"
 )
 
+// problemClass is the class attribute of the heading of a rehearsal problem.
+const problemClass = ` class="problem"`
+
 // heading is a heading found while rendering a Markdown document.
 type heading struct {
-	Level int
-	Title string
-	ID    string
+	Level   int
+	Title   string
+	ID      string
+	Problem bool
 }
 
 type (
@@ -183,7 +187,7 @@ func (r *renderer) heading(level int, text string) {
 
 	slug, class := r.classify(level, title)
 	id := r.uniqueID(r.idPrefix + slug)
-	r.headings = append(r.headings, heading{Level: level, Title: title, ID: id})
+	r.headings = append(r.headings, heading{Level: level, Title: title, ID: id, Problem: class == problemClass})
 	fmt.Fprintf(&r.out, "<h%d id=\"%s\"%s>%s</h%d>\n", level, id, class, r.inline(text), level)
 }
 
@@ -197,7 +201,7 @@ func (r *renderer) classify(level int, title string) (string, string) {
 
 	switch {
 	case level == 3 && r.inProblems:
-		return "problem-" + slug, ` class="problem"`
+		return "problem-" + slug, problemClass
 	case level == 3 && r.inAnswers:
 		return "solution-" + slug, ` class="solution"`
 	}
