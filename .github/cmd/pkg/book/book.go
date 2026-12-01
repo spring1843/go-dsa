@@ -74,7 +74,7 @@ type (
 var (
 	//go:embed assets/book.css
 	bookCSS string
-	//go:embed assets/book.html
+	//go:embed assets/book.html.tmpl
 	bookHTML string
 
 	bookTemplate = template.Must(template.New("book").Parse(bookHTML))

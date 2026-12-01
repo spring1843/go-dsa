@@ -1,10 +1,11 @@
 @page {
   size: 7in 9.25in;
-  margin: 0.85in 0.8in 0.85in 0.8in;
+  margin: 0.85in 0.8in;
 
   @top-center {
     content: "Data Structures and Algorithms in Go";
-    font-family: "Avenir Next", "Helvetica Neue", "Inter", "DejaVu Sans", sans-serif;
+    font-family:
+      "Avenir Next", "Helvetica Neue", Inter, "DejaVu Sans", sans-serif;
     font-size: 7pt;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -15,7 +16,9 @@
 
   @bottom-center {
     content: counter(page);
-    font-family: "Charter", "Bitstream Charter", "Charis SIL", "Source Serif 4", Georgia, serif;
+    font-family:
+      Charter, "Bitstream Charter", "Charis SIL", "Source Serif 4", Georgia,
+      serif;
     font-size: 9pt;
     color: #4b5863;
     vertical-align: top;
@@ -25,17 +28,30 @@
 
 @page cover {
   margin: 0;
-  @top-center { content: none; }
-  @bottom-center { content: none; }
+
+  @top-center {
+    content: none;
+  }
+
+  @bottom-center {
+    content: none;
+  }
 }
 
 @page plain {
-  @top-center { content: none; }
-  @bottom-center { content: none; }
+  @top-center {
+    content: none;
+  }
+
+  @bottom-center {
+    content: none;
+  }
 }
 
 @page contents {
-  @top-center { content: "Contents"; }
+  @top-center {
+    content: "Contents";
+  }
 }
 
 :root {
@@ -46,9 +62,15 @@
   --accent-dark: #0b3a4f;
   --go-blue: #00add8;
   --code-bg: #f6f8fa;
-  --serif: "Charter", "Bitstream Charter", "Charis SIL", "Source Serif 4", "Iowan Old Style", Georgia, "DejaVu Serif", serif;
-  --sans: "Avenir Next", "Helvetica Neue", "Inter", "Open Sans", "DejaVu Sans", sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --serif:
+    "Charter", "Bitstream Charter", "Charis SIL", "Source Serif 4",
+    "Iowan Old Style", georgia, "DejaVu Serif", serif;
+  --sans:
+    "Avenir Next", "Helvetica Neue", "Inter", "Open Sans", "DejaVu Sans",
+    sans-serif;
+  --mono:
+    "JetBrains Mono", "SF Mono", menlo, "DejaVu Sans Mono", "Liberation Mono",
+    monospace;
 }
 
 html {
@@ -131,10 +153,14 @@ img {
   height: 9.24in;
   overflow: hidden;
   padding: 0.85in 0.75in 0.7in;
-  color: #ffffff;
+  color: #fff;
   text-align: left;
   background:
-    radial-gradient(circle at 85% 105%, rgba(0, 173, 216, 0.55) 0, rgba(0, 173, 216, 0) 55%),
+    radial-gradient(
+      circle at 85% 105%,
+      rgb(0 173 216 / 55%) 0,
+      rgb(0 173 216 / 0%) 55%
+    ),
     linear-gradient(165deg, #0a2433 0%, #0c3346 55%, #0e4a63 100%);
   display: flex;
   flex-direction: column;
@@ -194,14 +220,14 @@ img {
   height: 2.7in;
   object-fit: cover;
   border-radius: 50%;
-  border: 5pt solid rgba(255, 255, 255, 0.1);
+  border: 5pt solid rgb(255 255 255 / 10%);
 }
 
 .cover-bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-top: 0.75pt solid rgba(255, 255, 255, 0.25);
+  border-top: 0.75pt solid rgb(255 255 255 / 25%);
   padding-top: 12pt;
   font-family: var(--sans);
   font-size: 9pt;
@@ -213,7 +239,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 600;
-  color: #ffffff;
+  color: #fff;
 }
 
 /* Colophon */
@@ -293,10 +319,6 @@ img {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.toc.pending .toc-page {
-  visibility: hidden;
-}
-
 .toc-part {
   margin-top: 16pt !important;
   break-after: avoid;
@@ -317,6 +339,10 @@ img {
 
 .toc-part .toc-leader,
 .toc-part .toc-page {
+  visibility: hidden;
+}
+
+.toc.pending .toc-page {
   visibility: hidden;
 }
 
@@ -466,7 +492,7 @@ h3.solution::before {
 
 h3.problem::before {
   content: "Problem";
-  color: #ffffff;
+  color: #fff;
   background: var(--accent);
 }
 
@@ -524,15 +550,43 @@ pre.code code {
   background: none;
 }
 
-.kw { color: #b3245b; font-weight: 600; }
-.str { color: #0a5a2f; }
-.num { color: #0550ae; }
-.com { color: #6e7781; font-style: italic; }
-.doc { color: #34505f; }
-.typ { color: #7a3fbf; }
-.con { color: #0550ae; }
-.bi { color: #7a3fbf; }
-.fn { color: #00708c; }
+.kw {
+  color: #b3245b;
+  font-weight: 600;
+}
+
+.str {
+  color: #0a5a2f;
+}
+
+.num {
+  color: #0550ae;
+}
+
+.com {
+  color: #6e7781;
+  font-style: italic;
+}
+
+.doc {
+  color: #34505f;
+}
+
+.typ {
+  color: #7a3fbf;
+}
+
+.con {
+  color: #0550ae;
+}
+
+.bi {
+  color: #7a3fbf;
+}
+
+.fn {
+  color: #00708c;
+}
 
 figure {
   margin: 12pt 0 16pt;
