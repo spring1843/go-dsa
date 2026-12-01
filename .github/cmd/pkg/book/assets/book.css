@@ -475,8 +475,18 @@ h3.solution {
   display: flex;
   align-items: baseline;
   gap: 8pt;
-  padding-top: 8pt;
-  border-top: 0.5pt solid var(--rule);
+  margin-top: 0;
+  break-before: page;
+}
+
+h2:has(+ h3.problem),
+h2:has(+ h3.solution) {
+  break-before: page;
+}
+
+h2 + h3.problem,
+h2 + h3.solution {
+  break-before: auto;
 }
 
 h3.problem::before,
