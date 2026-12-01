@@ -167,7 +167,7 @@ func newBookData(conf *Config, pagesPending bool) (*bookData, error) {
 	return data, nil
 }
 
-// addChapter renders a chapter, adds it and its sections to the book, and returns the CSS of its pages.
+// addChapter renders a chapter, adds it, its sections, and its problems to the book, and returns the CSS of its pages.
 func (b *bookData) addChapter(src source, number string, r *renderer) string {
 	r.render(src.Markdown)
 	ch := chapter{
@@ -187,8 +187,11 @@ func (b *bookData) addChapter(src source, number string, r *renderer) string {
 
 	b.TOC = append(b.TOC, tocEntry{Class: "chapter", Number: ch.Number, Title: ch.Title, Target: ch.ID, Page: ""})
 	for _, h := range r.headings {
-		if h.Level == sectionLevel {
+		switch {
+		case h.Level == sectionLevel:
 			b.TOC = append(b.TOC, tocEntry{Class: "section", Number: "", Title: h.Title, Target: h.ID, Page: ""})
+		case h.Problem:
+			b.TOC = append(b.TOC, tocEntry{Class: "problem", Number: "", Title: h.Title, Target: h.ID, Page: ""})
 		}
 	}
 

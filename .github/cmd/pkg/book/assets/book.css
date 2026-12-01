@@ -370,6 +370,13 @@ img {
   color: var(--muted);
 }
 
+.toc-problem a {
+  padding-left: 34pt;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 /* Parts */
 
 .part {

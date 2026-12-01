@@ -38,7 +38,7 @@ func TestBuildHTML(t *testing.T) {
 		{&Config{Dir: fakeRepo(t, readmes, frontMatter, missingProblem), Version: ""}, nil, nil, fs.ErrNotExist},
 		{&Config{Dir: fakeRepo(t, readmes, frontMatter), Version: ""}, nil, nil, fs.ErrNotExist},
 		{&Config{Dir: fakeRepo(t, readmes, frontMatter, logo), Version: ""}, nil, []string{bookSubtitle, "data:image/png;base64,cG5n"}, nil},
-		{&Config{Dir: root, Version: ""}, nil, []string{`class="toc pending"`, "Edition from the main branch", `<span class="toc-page">000</span>`}, nil},
+		{&Config{Dir: root, Version: ""}, nil, []string{`class="toc pending"`, "Edition from the main branch", `<span class="toc-page">000</span>`, `<li class="toc-problem"><a href="#array-problem-reverse-array-in-place"><span class="toc-text">Reverse Array In-place</span>`}, nil},
 		{&Config{Dir: root, Version: "refs/tags/v1.2.0"}, map[string]int{"ch-preface": 7}, []string{"Version 1.2.0", `<span class="toc-page">7</span>`, "Chapter 1 · Complexity Analysis"}, nil},
 	}
 
