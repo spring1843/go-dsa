@@ -4,6 +4,10 @@ build:
 	mkdir -p ./bin
 	go run "./.github/cmd/main.go" "export-md" "--version=$$VERSION" > "./bin/go-dsa.md"
 
+pdf:
+	mkdir -p ./bin
+	go run "./.github/cmd/main.go" "export-pdf" "--version=$$VERSION" "--output=./bin/go-dsa.pdf" $(PDF_FLAGS)
+
 test:
 	go test --race -v -coverprofile=profile.cov ./...
 
@@ -24,4 +28,4 @@ vet:
 
 ci: fmt vet test build clean
 
-.PHONY: all build run test bench clean fmt deps update
+.PHONY: all build pdf run test bench clean fmt deps update

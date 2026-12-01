@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{.Title}}</title>
+<style>
+{{.CSS}}
+{{.PageCSS}}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-kicker">A hands-on guide</div>
+    <div class="cover-title">Data Structures<br>and Algorithms<br><span>in Go</span></div>
+    <div class="cover-subtitle">{{.Subtitle}}</div>
+  </div>
+  <div class="cover-logo"><img src="{{.Logo}}" alt=""></div>
+  <div class="cover-bottom">
+    <div class="cover-edition">{{.Edition}}</div>
+    <div class="cover-repo">{{.Repo}}</div>
+  </div>
+</section>
+
+<section class="colophon">
+  <div class="colophon-body">
+    <p class="colophon-title">{{.Title}}</p>
+    <p>{{.Edition}}. Built on {{.Built}}.</p>
+    <p>The source of this book is a public code repository at <a class="external" href="https://{{.Repo}}">{{.Repo}}</a>. Every problem in this book comes with a test file and a solution that are executed and tested there.</p>
+    <p>Licensed under the Apache License, Version 2.0. You may not use this work except in compliance with the License. You may obtain a copy of the License at <a class="external" href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
+    <p>Corrections and improvements are welcome as issues and pull requests in the repository.</p>
+  </div>
+</section>
+
+<nav class="toc{{if .PagesPending}} pending{{end}}" id="contents">
+  <h1 class="toc-title">Contents</h1>
+  <ol>
+  {{- range .TOC}}
+    <li class="toc-{{.Class}}"><a href="#{{.Target}}">{{if .Number}}<span class="toc-number">{{.Number}}</span>{{end}}<span class="toc-text">{{.Title}}</span><span class="toc-leader"></span><span class="toc-page">{{.Page}}</span></a></li>
+  {{- end}}
+  </ol>
+</nav>
+
+{{range .Chapters}}
+{{- if .Part}}
+<section class="part" id="{{.PartID}}">
+  <div class="part-label">{{.Part.Label}}</div>
+  <h1 class="part-title">{{.Part.Title}}</h1>
+  <div class="part-rule"></div>
+</section>
+{{- end}}
+<section class="chapter" id="{{.ID}}">
+  <header class="chapter-head">
+    {{if .Number}}<div class="chapter-label">Chapter {{.Number}}</div>{{end}}
+    <h1 class="chapter-title">{{.Title}}</h1>
+  </header>
+  {{.Body}}
+</section>
+{{end}}
+
+</body>
+</html>

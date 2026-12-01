@@ -1,11 +1,14 @@
 package problems
 
 import (
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"io/fs"
 	"log"
+	"mime"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -27,7 +30,13 @@ const (
 
 var errNoRehearsalSection = errors.New("no rehearsal section found")
 
-var rehearsalRegex = regexp.MustCompile(`(?s)(## Rehearsal\n.*?)(\n##|\z)`)
+var (
+	rehearsalRegex = regexp.MustCompile(`(?s)(## Rehearsal\n.*?)(\n##|\z)`)
+	// localImageRegex matches an image whose path is relative, such as ![alt](./a.png) or ![alt](.github/a.png).
+	localImageRegex = regexp.MustCompile(`!\[([^\]]*)\]\(([^):]+)\)`)
+	// remoteImageRegex matches an image from another site, with the link around it if it has one, such as a badge.
+	remoteImageRegex = regexp.MustCompile(`(\[!\[[^\]]*\]\(https?://[^)]*\)\]\([^)]*\)|!\[[^\]]*\]\(https?://[^)]*\))\n?`)
+)
 
 // ParseSection returns the README.md of a section with its rehearsal links replaced with code.
 func ParseSection(conf *ParseConf) (string, error) {
@@ -72,13 +81,20 @@ func replaceRehearsal(input string, conf *ParseConf) (string, error) {
 }
 
 // ReplaceWithLiveLinks replaces the relative links in the input with links to the repo that work.
+// It embeds images from the repo as data URIs and removes images from other sites, so that the
+// exported file shows its images without loading anything.
 func ReplaceWithLiveLinks(input, section string, conf *ParseConf) string {
-	repoBase := repoAddress + conf.Version
-	if conf.Version == "" {
-		repoBase = repoAddress + mainBranch
+	ref := conf.Version
+	if ref == "" {
+		ref = mainBranch
 	}
+	repoBase := repoAddress + ref
 
-	output := input
+	output := remoteImageRegex.ReplaceAllString(input, "")
+	output = localImageRegex.ReplaceAllStringFunc(output, func(image string) string {
+		m := localImageRegex.FindStringSubmatch(image)
+		return embedImage(conf.Dir, path.Join(section, m[2]), m[1])
+	})
 	currentDir := repoBase + "/"
 	if section != "" {
 		output = strings.ReplaceAll(output, "](../", "]("+repoBase+"/")
@@ -86,4 +102,14 @@ func ReplaceWithLiveLinks(input, section string, conf *ParseConf) string {
 	}
 
 	return strings.ReplaceAll(output, "](./", "]("+currentDir)
+}
+
+// embedImage returns an image with the file at name in dir as a data URI, or nothing when the file cannot be read.
+func embedImage(dir, name, alt string) string {
+	content, err := fs.ReadFile(os.DirFS(dir), name)
+	if err != nil {
+		log.Printf("Leaving out image %s: %s", name, err)
+		return ""
+	}
+	return "![" + alt + "](data:" + mime.TypeByExtension(path.Ext(name)) + ";base64," + base64.StdEncoding.EncodeToString(content) + ")"
 }

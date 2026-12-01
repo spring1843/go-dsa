@@ -29,6 +29,8 @@ func Execute() {
 	exportMDCommand.Flags().String(versionFlag, "", "version of the release")
 
 	rootCmd.AddCommand(exportMDCommand)
+
+	rootCmd.AddCommand(newExportPDFCommand())
 	rootCmd.AddCommand(randomChallengeCommand)
 
 	if err := rootCmd.Execute(); err != nil {
