@@ -7,7 +7,7 @@ type slidingWindow []int
 // MaxSlidingWindow solves the problem in O(n*Log k) time and O(k) space.
 func MaxSlidingWindow(numbers []int, k int) []int {
 	output := []int{}
-	if len(numbers) <= 1 || len(numbers) < k {
+	if k < 1 || len(numbers) < k {
 		return output
 	}
 
