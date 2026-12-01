@@ -31,6 +31,9 @@ func TestMaxSlidingWindow(t *testing.T) {
 		maxSliding []int
 	}{
 		{[]int{}, 2, []int{}},
+		{[]int{1, 2}, 0, []int{}},
+		{[]int{5}, 1, []int{5}},
+		{[]int{-3}, 1, []int{-3}},
 		{[]int{1, 4, 5, -2, 4, 6}, 1, []int{1, 4, 5, -2, 4, 6}},
 		{[]int{1, 4, 5, -2, 4, 6}, 2, []int{4, 5, 5, 4, 6}},
 		{[]int{1, 4, 5, -2, 4, 6}, 3, []int{5, 5, 5, 6}},
