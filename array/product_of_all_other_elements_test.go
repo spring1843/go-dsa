@@ -25,6 +25,7 @@ func TestProductOfAllOtherElements(t *testing.T) {
 		products []int
 	}{
 		{[]int{}, []int{}},
+		{[]int{5}, []int{1}},
 		{[]int{2, 3}, []int{3, 2}},
 		{[]int{1, 2, 3}, []int{6, 3, 2}},
 		{[]int{1, 2, 3, 4}, []int{24, 12, 8, 6}},
