@@ -179,6 +179,7 @@ img {
   font-size: 11pt;
   line-height: 1.45;
   color: #c9dbe4;
+  hyphens: manual;
 }
 
 .cover-logo {
@@ -282,7 +283,8 @@ img {
   flex: 1;
   margin: 0 5pt;
   border-bottom: 0.9pt dotted #a9b4bc;
-  transform: translateY(-2.5pt);
+  position: relative;
+  top: -2.5pt;
 }
 
 .toc-page {

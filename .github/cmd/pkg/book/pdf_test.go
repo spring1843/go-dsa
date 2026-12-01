@@ -75,6 +75,7 @@ func TestExportPDF(t *testing.T) {
 	printsInvalid := fakeChrome(t, "cp "+invalidPDF+` "$out"`)
 	fails := fakeChrome(t, "echo crashed; exit 1")
 	printsNothing := fakeChrome(t, "exit 0")
+	printsReadOnly := fakeChrome(t, "cp "+validPDF+` "$out"; chmod 400 "$out"`)
 	failsSecondTime := fakeChrome(t, `if [ -e "$out.done" ]; then exit 1; fi; touch "$out.done"; cp `+validPDF+` "$out"`)
 
 	tests := []struct {
@@ -91,6 +92,7 @@ func TestExportPDF(t *testing.T) {
 		{root, printsNothing, "d.pdf", "", "", fs.ErrNotExist},
 		{root, printsValid, nonEmptyDir, "", "", syscall.ENOTEMPTY},
 		{root, failsSecondTime, "e.pdf", "", "", ErrChromeFailed},
+		{root, printsReadOnly, "j.pdf", "", "", fs.ErrPermission},
 		{root, printsValid, "f.pdf", filepath.Join(dir, "missing", "f.html"), "", fs.ErrNotExist},
 		{root, printsValid, "g.pdf", "", "", nil},
 		{root, printsInvalid, "h.pdf", "h.html", pagePending, nil},

@@ -66,6 +66,7 @@ type pdfFile struct {
 	data    []byte
 	offsets map[string]int
 	trailer string
+	xref    int
 }
 
 // removeAll removes the temporary directory of an export. Tests replace it to simulate a failure.
@@ -97,7 +98,11 @@ func ExportPDF(ctx context.Context, conf *Config, opts *PDFOptions) error {
 	pages, err := destinationPages(pdf)
 	if err != nil {
 		log.Printf("Leaving page numbers out of the contents: %s", err)
-	} else if document, _, err = printPass(ctx, conf, pages, chrome, tmpDir, opts); err != nil {
+	} else if document, pdf, err = printPass(ctx, conf, pages, chrome, tmpDir, opts); err != nil {
+		return err
+	}
+
+	if err := writeCompact(opts.Output, pdf); err != nil {
 		return err
 	}
 
@@ -106,6 +111,20 @@ func ExportPDF(ctx context.Context, conf *Config, opts *PDFOptions) error {
 	}
 	if err := os.WriteFile(opts.HTMLOutput, []byte(document), 0o600); err != nil {
 		return fmt.Errorf("error writing html: %w", err)
+	}
+	return nil
+}
+
+// writeCompact writes the PDF to the output with its objects packed into compressed object streams,
+// or leaves the output as Chrome wrote it when the PDF cannot be read.
+func writeCompact(output string, pdf []byte) error {
+	compact, err := compactPDF(pdf)
+	if err != nil {
+		log.Printf("Leaving the PDF uncompressed: %s", err)
+		return nil
+	}
+	if err := os.WriteFile(output, compact, 0o600); err != nil {
+		return fmt.Errorf("error writing compressed pdf: %w", err)
 	}
 	return nil
 }
@@ -277,7 +296,7 @@ func readXRef(data []byte) (*pdfFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &pdfFile{data: data, offsets: offsets, trailer: trailer}, nil
+	return &pdfFile{data: data, offsets: offsets, trailer: trailer, xref: start}, nil
 }
 
 // readOffsets returns the byte offset of each object that is in use in a cross-reference table.

@@ -21,6 +21,7 @@ import (
 
 const (
 	bookTitle    = "Data Structures and Algorithms in Go"
+	bookSubtitle = "An open source tool for learning and rehearsing data structures and algorithms in Go."
 	repoURL      = "https://github.com/spring1843/go-dsa"
 	mainBranch   = "main"
 	logoPath     = ".github/assets/go-dsa-social.png"
@@ -97,7 +98,7 @@ type Config struct {
 // BuildHTML returns the book as one HTML document, with the page numbers of its table of contents
 // taken from pages, a map of element ID to page number. A nil map leaves room for the page numbers.
 func BuildHTML(conf *Config, pages map[string]int) (string, error) {
-	problemLinks, problemCount, err := problemTargets(conf.Dir)
+	problemLinks, err := problemTargets(conf.Dir)
 	if err != nil {
 		return "", err
 	}
@@ -107,7 +108,7 @@ func BuildHTML(conf *Config, pages map[string]int) (string, error) {
 		return "", err
 	}
 
-	data, err := newBookData(conf, problemCount, pages == nil)
+	data, err := newBookData(conf, pages == nil)
 	if err != nil {
 		return "", err
 	}
@@ -144,7 +145,7 @@ func BuildHTML(conf *Config, pages map[string]int) (string, error) {
 	return out.String(), nil
 }
 
-func newBookData(conf *Config, problemCount int, pagesPending bool) (*bookData, error) {
+func newBookData(conf *Config, pagesPending bool) (*bookData, error) {
 	logo, err := fs.ReadFile(os.DirFS(conf.Dir), logoPath)
 	if err != nil {
 		return nil, fmt.Errorf("error reading logo: %w", err)
@@ -152,7 +153,7 @@ func newBookData(conf *Config, problemCount int, pagesPending bool) (*bookData, 
 
 	data := &bookData{
 		Title:        bookTitle,
-		Subtitle:     fmt.Sprintf("Concise lessons and %d rehearsal problems with tested solutions", problemCount),
+		Subtitle:     bookSubtitle,
 		Edition:      edition(conf.Version),
 		Built:        time.Now().Format("January 2, 2006"),
 		Repo:         strings.TrimPrefix(repoURL, "https://"),
@@ -233,22 +234,20 @@ func readSources(conf *Config) ([]source, error) {
 }
 
 // problemTargets maps the test and solution file of every problem to its heading in the book.
-func problemTargets(dir string) (map[string]string, int, error) {
+func problemTargets(dir string) (map[string]string, error) {
 	targets := map[string]string{}
-	count := 0
 	for _, section := range problems.OrderedSections {
 		content, err := fs.ReadFile(os.DirFS(dir), path.Join(section, "README.md"))
 		if err != nil {
-			return nil, 0, fmt.Errorf("error reading %s README.md: %w", section, err)
+			return nil, fmt.Errorf("error reading %s README.md: %w", section, err)
 		}
 		for _, m := range rehearsalLineRe.FindAllStringSubmatch(string(content), -1) {
 			slug := slugify(plainText(newRenderer("", "", nil, nil).inline(m[1])))
 			targets[path.Join(section, m[2])] = "#" + section + "-problem-" + slug
 			targets[path.Join(section, m[3])] = "#" + section + "-solution-" + slug
-			count++
 		}
 	}
-	return targets, count, nil
+	return targets, nil
 }
 
 // linkResolver returns a function that turns a relative link in a Markdown file into a link inside

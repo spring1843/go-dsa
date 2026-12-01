@@ -73,20 +73,31 @@ func TestParseSection(t *testing.T) {
 }
 
 func TestReplaceWithLiveLinks(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{".github/a.png": "png", "heap/b.svg": "<svg/>", "d.png": "d"} {
+		if err := os.MkdirAll(filepath.Join(dir, filepath.Dir(name)), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
 	tests := []struct {
 		input, section, version, want string
 	}{
 		{"[a](./preface.md)", "", "", "[a](" + repoAddress + "main/preface.md)"},
 		{"[a](./heap_sort.go)", "heap", "", "[a](" + repoAddress + "main/heap/heap_sort.go)"},
 		{"[a](../tree)", "heap", "v1", "[a](" + repoAddress + "v1/tree)"},
-		{"![a](.github/a.png)", "", "", "![a](" + rawRepoAddress + "main/.github/a.png)"},
-		{"[![a](./.github/a.svg)](https://go.dev)", "", "refs/tags/v1", "[![a](" + rawRepoAddress + "refs/tags/v1/.github/a.svg)](https://go.dev)"},
-		{"![a](./b.png) and ![c](../d.png)", "heap", "", "![a](" + rawRepoAddress + "main/heap/b.png) and ![c](" + rawRepoAddress + "main/d.png)"},
-		{"![a](https://x.io/a.svg)", "", "", "![a](https://x.io/a.svg)"},
+		{"![a](.github/a.png)", "", "", "![a](data:image/png;base64,cG5n)"},
+		{"[![a](./heap/b.svg)](https://go.dev)", "", "refs/tags/v1", "[![a](data:image/svg+xml;base64,PHN2Zy8+)](https://go.dev)"},
+		{"![a](./b.svg) and ![c](../d.png)", "heap", "", "![a](data:image/svg+xml;base64,PHN2Zy8+) and ![c](data:image/png;base64,ZA==)"},
+		{"A ![a](./missing.png) B", "", "", "A  B"},
+		{"# A\n[![b](https://x.io/b.svg)](https://x.io)\n[![c](http://x.io/c.svg)](https://x.io)\n![d](https://x.io/d.svg)\nE\n", "", "", "# A\nE\n"},
 	}
 
 	for i, test := range tests {
-		if got := ReplaceWithLiveLinks(test.input, test.section, newParseConf("", "", test.version)); got != test.want {
+		if got := ReplaceWithLiveLinks(test.input, test.section, newParseConf(dir, "", test.version)); got != test.want {
 			t.Fatalf("Failed test case #%d. Want %q got %q", i, test.want, got)
 		}
 	}
