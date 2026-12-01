@@ -21,6 +21,8 @@ func TestMax(t *testing.T) {
 		{2, 20, 20},
 		{2, -2, 2},
 		{-3, -2, -2},
+		{0, 1 << 40, 1 << 40},
+		{-(1 << 40), 0, 0},
 	}
 
 	for i, test := range tests {
