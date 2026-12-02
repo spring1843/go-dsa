@@ -29,12 +29,20 @@ func RunDBCommand(cmd string) string {
 	return ""
 }
 
+// current returns the innermost open database, creating the base one on first use.
+func current() map[string]string {
+	if len(dbs) == 0 {
+		dbs = append(dbs, map[string]string{})
+	}
+	return dbs[len(dbs)-1]
+}
+
 func set(key, value string) {
-	dbs[len(dbs)-1][key] = value
+	current()[key] = value
 }
 
 func get(key string) string {
-	v, ok := dbs[len(dbs)-1][key]
+	v, ok := current()[key]
 	if !ok {
 		return "nil"
 	}
@@ -42,25 +50,30 @@ func get(key string) string {
 }
 
 func exists(key string) string {
-	if _, ok := dbs[len(dbs)-1][key]; !ok {
+	if _, ok := current()[key]; !ok {
 		return "false"
 	}
 	return "true"
 }
 
 func unset(key string) {
-	delete(dbs[len(dbs)-1], key)
+	delete(current(), key)
 }
 
 func begin() {
-	dbs = append(dbs, maps.Clone(dbs[len(dbs)-1]))
+	dbs = append(dbs, maps.Clone(current()))
 }
 
+// rollback and commit do nothing when no transaction is open, leaving only the base database.
 func rollback() {
-	dbs = dbs[:len(dbs)-1]
+	if len(dbs) > 1 {
+		dbs = dbs[:len(dbs)-1]
+	}
 }
 
 func commit() {
-	dbs[len(dbs)-2] = dbs[len(dbs)-1]
-	rollback()
+	if len(dbs) > 1 {
+		dbs[len(dbs)-2] = dbs[len(dbs)-1]
+		rollback()
+	}
 }
