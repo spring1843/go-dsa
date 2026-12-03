@@ -10,7 +10,7 @@ type vertex struct {
 
 var graph = make(map[string]*vertex)
 
-// WordLadder solves the problem in O(n) time and O(n) space.
+// WordLadder solves the problem in O(n^2) time and O(n) space.
 func WordLadder(start, end string, dic []string) int {
 	graph = make(map[string]*vertex)
 
@@ -31,7 +31,6 @@ func WordLadder(start, end string, dic []string) int {
 
 func bfsMinTransformation(beginWord, endWord string) int {
 	shortest := 0
-	distance := 0
 	source := graph[beginWord]
 	seen := make(map[*vertex]struct{})
 	queue := list.New()
@@ -39,12 +38,11 @@ func bfsMinTransformation(beginWord, endWord string) int {
 	queue.PushBack(source)
 	for queue.Len() != 0 {
 		tmp := queue.Remove(queue.Front()).(*vertex)
-		distance++
 		for _, v := range tmp.edges {
 			if _, ok := seen[v]; ok {
 				continue
 			}
-			v.distance = distance
+			v.distance = tmp.distance + 1
 			seen[v] = struct{}{}
 			if v.word == endWord && (v.distance < shortest || shortest == 0) {
 				shortest = v.distance
