@@ -1,7 +1,5 @@
 package hashtable
 
-import "math"
-
 // MaxPointsOnALine runs in O(n^2) time and O(n) space.
 func MaxPointsOnALine(points [][]int) int {
 	if len(points) <= 2 {
@@ -12,7 +10,7 @@ func MaxPointsOnALine(points [][]int) int {
 	for i, point := range points {
 		samePoint := 0
 		localMax := 0
-		slopeCount := make(map[float64]int)
+		slopeCount := make(map[[2]int]int)
 		for j := i + 1; j < len(points); j++ {
 			if isSame(point, points[j]) {
 				samePoint++
@@ -31,12 +29,25 @@ func isSame(a, b []int) bool {
 	return a[0] == b[0] && a[1] == b[1]
 }
 
-func calculateSlope(a, b []int) float64 {
-	if a[0] == b[0] {
-		return math.MaxFloat64
+func calculateSlope(a, b []int) [2]int {
+	dy, dx := b[1]-a[1], b[0]-a[0]
+	if dx < 0 {
+		dy, dx = -dy, -dx
 	}
-	if a[1] == b[1] {
-		return 0
+	divisor := gcd(abs(dy), dx)
+	return [2]int{dy / divisor, dx / divisor}
+}
+
+func gcd(a, b int) int {
+	for b != 0 {
+		a, b = b, a%b
 	}
-	return float64(a[1]-b[1]) / float64(a[0]-b[0])
+	return a
+}
+
+func abs(a int) int {
+	if a < 0 {
+		return -a
+	}
+	return a
 }
