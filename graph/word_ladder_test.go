@@ -8,7 +8,7 @@ TestWordLadder tests solution(s) with the following signature and problem descri
 	func WordLadder(start, end string, dic []string) int
 
 Given a start word like `pop` and an end word like `car`, a dictionary of same length words
-like  `{"top","cop","cap","car"}` return the minimum number of transformations like 4 to get
+like  `{"top","cop","cap","car"}` return the minimum number of transformations like 3 to get
 from start to end where each transformation between two words can happen when they are
 different by only one letter.
 */
@@ -22,8 +22,9 @@ func TestWordLadder(t *testing.T) {
 		{"foo", "bar", []string{"baz"}, 0},
 		{"a", "c", []string{"a", "b", "c"}, 1},
 		{"pop", "cop", []string{"tap", "top", "cop"}, 1},
-		{"car", "tor", []string{"cap", "tap", "top", "tar", "tor"}, 3},
-		{"pop", "car", []string{"top", "cop", "cap", "car"}, 4},
+		{"car", "tor", []string{"cap", "tap", "top", "tar", "tor"}, 2},
+		{"pop", "car", []string{"top", "cop", "cap", "car"}, 3},
+		{"hit", "cog", []string{"hot", "dot", "dog", "lot", "log", "cog"}, 4},
 		{"pot", "cop", []string{"rot", "rat", "fat", "fax", "tax", "tap", "top", "cop"}, 8},
 	}
 
