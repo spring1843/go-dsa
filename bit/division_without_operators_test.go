@@ -1,11 +1,14 @@
 package bit
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 /*
 TestDivision tests solution(s) with the following signature and problem description:
 
-	func Divide(x, y int) int
+	func Divide(x, y int) (int, error)
 
 Given two integers, divide them without using the built-in `/` or `*` operators.
 
@@ -13,18 +16,30 @@ For example given 20 and 4 return 5.
 */
 func TestDivision(t *testing.T) {
 	tests := []struct {
-		a, b int
+		a, b        int
+		expectedErr error
 	}{
-		{0, 1},
-		{20, 2},
-		{20, 4},
-		{20, 3},
+		{0, 1, nil},
+		{10, 0, ErrDivisionByZero},
+		{20, 2, nil},
+		{20, 4, nil},
+		{20, 3, nil},
+		{10, -2, nil},
+		{-10, 2, nil},
+		{-10, -2, nil},
+		{-7, 2, nil},
+		{7, -2, nil},
 	}
 
 	for i, test := range tests {
-		got := Divide(test.a, test.b)
-		want := test.a / test.b
-		if got != want {
+		got, err := Divide(test.a, test.b)
+		if !errors.Is(err, test.expectedErr) {
+			t.Fatalf("Failed test case #%d. Want error %v got %v", i, test.expectedErr, err)
+		}
+		if test.expectedErr != nil {
+			continue
+		}
+		if want := test.a / test.b; got != want {
 			t.Fatalf("Failed test case #%d. Want %#v got %#v", i, want, got)
 		}
 	}
