@@ -1,6 +1,9 @@
 package bit
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 /*
 TestMiddleWithoutDivision tests solution(s) with the following signature and problem description:
@@ -25,6 +28,11 @@ func TestMiddleWithoutDivision(t *testing.T) {
 		{2, 20, 11},
 		{2, -2, 0},
 		{-3, -2, -3},
+		{math.MaxInt, math.MaxInt, math.MaxInt},
+		{math.MaxInt - 1, math.MaxInt, math.MaxInt - 1},
+		{math.MaxInt - 2, math.MaxInt, math.MaxInt - 1},
+		{math.MinInt, math.MinInt, math.MinInt},
+		{math.MinInt, math.MaxInt, -1},
 	}
 
 	for i, test := range tests {
