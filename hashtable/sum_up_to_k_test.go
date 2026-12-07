@@ -23,6 +23,9 @@ func TestSumUpToK(t *testing.T) {
 		{3, []int{1, 2, 3, 4}, []int{0, 1}},
 		{5, []int{1, 2, 3, 6}, []int{1, 2}},
 		{7, []int{1, 2, 3, 4}, []int{2, 3}},
+		{5, []int{1, 2, 3, 4}, []int{1, 2}},
+		{7, []int{1, 6, 2, 5}, []int{0, 1}},
+		{10, []int{1, 2, 3}, []int{}},
 	}
 
 	for i, test := range tests {
