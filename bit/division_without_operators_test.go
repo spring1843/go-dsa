@@ -2,6 +2,7 @@ package bit
 
 import (
 	"errors"
+	"math"
 	"testing"
 )
 
@@ -29,6 +30,12 @@ func TestDivision(t *testing.T) {
 		{-10, -2, nil},
 		{-7, 2, nil},
 		{7, -2, nil},
+		{7, math.MinInt, nil},
+		{1 << 40, 1 << 35, nil},
+		{math.MaxInt, 1, nil},
+		{math.MinInt, 1, nil},
+		{math.MinInt, -1, nil},
+		{math.MinInt, math.MinInt, nil},
 	}
 
 	for i, test := range tests {
