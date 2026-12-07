@@ -12,8 +12,9 @@ TestDivision tests solution(s) with the following signature and problem descript
 	func Divide(x, y int) (int, error)
 
 Given two integers, divide them without using the built-in `/` or `*` operators.
+Round the quotient toward zero similar to how Go's / operator works between two integers.
 
-For example given 20 and 4 return 5.
+For example given 20 and 4 return 5 and given -7 and 2 return -3.
 */
 func TestDivision(t *testing.T) {
 	tests := []struct {
