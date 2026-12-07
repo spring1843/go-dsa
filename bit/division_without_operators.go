@@ -11,28 +11,23 @@ func Divide(x, y int) (int, error) {
 		return 0, ErrDivisionByZero
 	}
 	negative := (x < 0) != (y < 0)
+	reminder, divisor := uint64(x), uint64(y)
 	if x < 0 {
-		x = -x
+		reminder = -reminder
 	}
 	if y < 0 {
-		y = -y
+		divisor = -divisor
 	}
 
-	quotient := 0
-	power := uint64(32)
-	yPower := y << power
-	reminder := x
-
-	for reminder >= y {
-		for yPower > reminder {
-			yPower >>= 1
-			power--
+	var quotient uint64
+	for power := 63; power >= 0; power-- {
+		if reminder>>power >= divisor {
+			reminder -= divisor << power
+			quotient |= 1 << power
 		}
-		quotient += 1 << power
-		reminder -= yPower
 	}
 	if negative {
-		return -quotient, nil
+		quotient = -quotient
 	}
-	return quotient, nil
+	return int(quotient), nil
 }
