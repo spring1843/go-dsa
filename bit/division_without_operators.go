@@ -1,6 +1,9 @@
 package bit
 
-import "errors"
+import (
+	"errors"
+	"math"
+)
 
 // ErrDivisionByZero occurs when the divisor is zero.
 var ErrDivisionByZero = errors.New("division by zero")
@@ -11,23 +14,17 @@ func Divide(x, y int) (int, error) {
 		return 0, ErrDivisionByZero
 	}
 	negative := (x < 0) != (y < 0)
-	reminder, divisor := uint64(x), uint64(y)
-	if x < 0 {
-		reminder = -reminder
-	}
-	if y < 0 {
-		divisor = -divisor
-	}
+	reminder, divisor := min(x, -x), min(y, -y)
 
-	var quotient uint64
+	quotient := 0
 	for power := 63; power >= 0; power-- {
-		if reminder>>power >= divisor {
+		if divisor >= math.MinInt>>power && reminder <= divisor<<power {
 			reminder -= divisor << power
-			quotient |= 1 << power
+			quotient += -1 << power
 		}
 	}
 	if negative {
-		quotient = -quotient
+		return quotient, nil
 	}
-	return int(quotient), nil
+	return -quotient, nil
 }
