@@ -31,7 +31,7 @@ func isSame(a, b []int) bool {
 
 func calculateSlope(a, b []int) [2]int {
 	dy, dx := b[1]-a[1], b[0]-a[0]
-	if dx < 0 {
+	if dx < 0 || (dx == 0 && dy < 0) {
 		dy, dx = -dy, -dx
 	}
 	divisor := gcd(abs(dy), dx)
