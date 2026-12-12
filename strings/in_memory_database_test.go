@@ -69,7 +69,6 @@ func TestInMemoryDictionary(t *testing.T) {
 				outputs = append(outputs, output)
 			}
 		}
-		// Reset after each case, so that the first case runs against the database as the package starts it.
 		dbs = []map[string]string{{}}
 		allOutputs := strings.Join(outputs, " ")
 
