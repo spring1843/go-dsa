@@ -47,12 +47,17 @@ var digits = map[int]string{
 	billion:  "Billion",
 }
 
+const negative = "Negative"
+
 // NumberInEnglish solves the problem in O(1) time and O(1) space.
 func NumberInEnglish(num int) string {
 	var output, eachOutput string
 
 	if num == zero {
 		return "Zero"
+	}
+	if num < zero {
+		return negative + " " + NumberInEnglish(-num)
 	}
 
 	num, eachOutput = outputIfLarger(num, billion, digits[billion])
