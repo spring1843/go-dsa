@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-var dbs = []map[string]string{}
+var dbs = []map[string]string{{}}
 
 // RunDBCommand solves the problem in O(1) time and O(n) space.
 func RunDBCommand(cmd string) string {
@@ -57,10 +57,14 @@ func begin() {
 }
 
 func rollback() {
-	dbs = dbs[:len(dbs)-1]
+	if len(dbs) > 1 {
+		dbs = dbs[:len(dbs)-1]
+	}
 }
 
 func commit() {
-	dbs[len(dbs)-2] = dbs[len(dbs)-1]
-	rollback()
+	if len(dbs) > 1 {
+		dbs[len(dbs)-2] = dbs[len(dbs)-1]
+		rollback()
+	}
 }
