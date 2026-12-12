@@ -31,23 +31,13 @@ func isSame(a, b []int) bool {
 
 func calculateSlope(a, b []int) [2]int {
 	dy, dx := b[1]-a[1], b[0]-a[0]
-	if dx < 0 || (dx == 0 && dy < 0) {
-		dy, dx = -dy, -dx
-	}
-	divisor := gcd(abs(dy), dx)
+	divisor := gcd(dy, dx)
 	return [2]int{dy / divisor, dx / divisor}
 }
 
 func gcd(a, b int) int {
 	for b != 0 {
 		a, b = b, a%b
-	}
-	return a
-}
-
-func abs(a int) int {
-	if a < 0 {
-		return -a
 	}
 	return a
 }
