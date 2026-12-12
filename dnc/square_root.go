@@ -35,6 +35,9 @@ func SquareRoot(number, precision int) float64 {
 	increment := 0.1
 	for range precision {
 		for answer*answer <= float64(number) {
+			if answer+increment == answer {
+				return answer
+			}
 			answer += increment
 		}
 		answer -= increment

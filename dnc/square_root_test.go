@@ -48,10 +48,11 @@ func TestSquareRoot(t *testing.T) {
 	}{
 		{-4, 2, -1},
 		{1 << 40, 2, 1048576},
+		{1 << 60, 7, 1073741824},
 	}
 
 	for i, test := range edgeTests {
-		if got := SquareRoot(test.number, test.precision); math.Abs(got-test.solution) > 1e-6 {
+		if got := SquareRoot(test.number, test.precision); math.Abs(got-test.solution) > 1e-9 {
 			t.Fatalf("Failed edge test case #%d. Want %#v got %#v", i, test.solution, got)
 		}
 	}
