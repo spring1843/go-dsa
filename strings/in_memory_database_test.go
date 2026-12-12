@@ -55,6 +55,10 @@ func TestInMemoryDictionary(t *testing.T) {
 		{"SET A 1\nBEGIN\nGET A\nSET C 3\nCOMMIT\nGET A\nGET C", "1 1 3"},
 		{"SET A 1\nSET B 2\nBEGIN\nSET A 3\nCOMMIT\nGET A\nGET B", "3 2"},
 		{"SET A 1\nSET B 2\nBEGIN\nUNSET A\nCOMMIT\nGET A\nGET B", "nil 2"},
+		{"ROLLBACK\nSET A 1\nGET A", "1"},
+		{"COMMIT\nSET A 1\nGET A", "1"},
+		{"SET A 1\nBEGIN\nROLLBACK\nSET B 2\nROLLBACK\nGET A", "1"},
+		{"SET A 1\nBEGIN\nSET A 2\nCOMMIT\nSET B 3\nCOMMIT\nGET A", "2"},
 	}
 
 	for i, test := range tests {
