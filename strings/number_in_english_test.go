@@ -7,7 +7,7 @@ TestReadNumberInEnglish tests solution(s) with the following signature and probl
 
 	func NumberInEnglish(num int) string
 
-Given n a positive integer smaller than a Trillion, return the number in English words.
+Given num an integer between 0 and 999,999,999,999, return the number in English words.
 
 For example given 0, return "Zero".
 For example given 34, return "Thirty Four".
