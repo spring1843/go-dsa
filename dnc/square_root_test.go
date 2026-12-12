@@ -40,4 +40,19 @@ func TestSquareRoot(t *testing.T) {
 			t.Fatalf("Failed test case #%d. Want %#v got %#v", i, test.solution, got)
 		}
 	}
+
+	edgeTests := []struct {
+		number    int
+		precision int
+		solution  float64
+	}{
+		{-4, 2, -1},
+		{1 << 40, 2, 1048576},
+	}
+
+	for i, test := range edgeTests {
+		if got := SquareRoot(test.number, test.precision); math.Abs(got-test.solution) > 1e-6 {
+			t.Fatalf("Failed edge test case #%d. Want %#v got %#v", i, test.solution, got)
+		}
+	}
 }
