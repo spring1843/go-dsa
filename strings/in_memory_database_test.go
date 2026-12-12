@@ -63,13 +63,13 @@ func TestInMemoryDictionary(t *testing.T) {
 
 	for i, test := range tests {
 		outputs := []string{}
+		dbs = []map[string]string{{}}
 		for cmd := range strings.SplitSeq(test.input, "\n") {
 			output := RunDBCommand(cmd)
 			if output != "" {
 				outputs = append(outputs, output)
 			}
 		}
-		dbs = []map[string]string{{}}
 		allOutputs := strings.Join(outputs, " ")
 
 		if allOutputs != test.allOutputs {
