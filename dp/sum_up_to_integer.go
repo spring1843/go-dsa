@@ -2,6 +2,13 @@ package dp
 
 // SumUpToInteger solves the problem in O(n*sum) time and O(sum) space.
 func SumUpToInteger(numbers []int, sum int) bool {
+	if sum < 0 {
+		return false
+	}
+	if len(numbers) == 0 {
+		return sum == 0
+	}
+
 	dp := make([]bool, sum+1)
 	dp[0] = true
 
