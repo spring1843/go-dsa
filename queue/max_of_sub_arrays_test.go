@@ -24,6 +24,12 @@ func TestMaxOfKLengthSubArrays(t *testing.T) {
 		list     []int
 		maximums []int
 	}{
+		{1, []int{}, []int{}},
+		{-1, []int{1}, []int{}},
+		{0, []int{1, 2, 3}, []int{}},
+		{4, []int{1, 2, 3}, []int{}},
+		{1, []int{1}, []int{1}},
+		{3, []int{2, 3, 1}, []int{3}},
 		{3, []int{5, 3, 5, 6, 7, 8}, []int{5, 6, 7, 8}},
 		{2, []int{5, 3, 5, 6, 7, 8}, []int{5, 5, 6, 7, 8}},
 		{3, []int{1, 2, 3, 4, 5}, []int{3, 4, 5}},
