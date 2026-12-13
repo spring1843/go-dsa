@@ -2,7 +2,7 @@ package queue
 
 import "errors"
 
-// ErrStackEmpty occurs when popping an empty stack.
+// ErrStackEmpty occurs when dequeuing a queue whose stacks are both empty.
 var ErrStackEmpty = errors.New("empty stack")
 
 type (
@@ -23,13 +23,16 @@ func (usingStacks *UsingStacks) enqueue(n int) {
 }
 
 // dequeue solves the problem in O(1) time and O(n) space.
-func (usingStacks *UsingStacks) dequeue() int {
+func (usingStacks *UsingStacks) dequeue() (int, error) {
 	if len(usingStacks.stack2.stack) == 0 {
 		for len(usingStacks.stack1.stack) != 0 {
 			usingStacks.stack2.push(usingStacks.stack1.pop())
 		}
 	}
-	return usingStacks.stack2.pop()
+	if len(usingStacks.stack2.stack) == 0 {
+		return 0, ErrStackEmpty
+	}
+	return usingStacks.stack2.pop(), nil
 }
 
 func (stack *Stack) push(element int) {
