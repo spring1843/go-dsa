@@ -12,14 +12,14 @@ type Chessboard [][]int
 
 // NQueens solves the problem in O(n!) time and O(n) space.
 func NQueens(n int) []Chessboard {
+	if n < 1 {
+		return []Chessboard{}
+	}
 	output := nQueensRecursive(0, n, make([]int, n), make(Chessboard, 0))
 	return toPrettyChessboard(output, n)
 }
 
 func nQueensRecursive(row, n int, cols []int, output Chessboard) Chessboard {
-	if n == 0 {
-		return output
-	}
 	if row == n {
 		output = append(output, slices.Clone(cols))
 		return output

@@ -19,6 +19,7 @@ func TestNQueens(t *testing.T) {
 		n         int
 		solutions []Chessboard
 	}{
+		{-1, []Chessboard{}},
 		{0, []Chessboard{}},
 		{1, []Chessboard{{{queen}}}},
 		{2, []Chessboard{}},
