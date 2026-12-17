@@ -7,7 +7,8 @@ TestKthLargestElement tests solution(s) with the following signature and problem
 
 	func KthLargestElement(elements []int, k int) int
 
-Given a slice of integers and an integer k, return the kth largest element.
+Given a non-empty slice of integers and an integer k between 1 and the length of the slice,
+return the kth largest element.
 
 For example given {3,5,6,3,1,2,9} and k=3 return 5, because largest integers are 9, 6, 5 and
 the 3rd largest is 5.
