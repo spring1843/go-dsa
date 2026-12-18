@@ -13,6 +13,7 @@ TestCheapestFlights tests solution(s) with the following signature and problem d
 Given a list of flights each with a source and destination and a price, a maximum number of stops,
 source, and destination cities, return the cheapest costs not exceeding the maximum number of stops
 to reach from source city to destination.
+Cities are numbered from 0 to cityCount-1, inclusive.
 */
 func TestCheapestFlights(t *testing.T) {
 	tests := []struct {
