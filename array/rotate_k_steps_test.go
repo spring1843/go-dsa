@@ -10,7 +10,7 @@ TestRotateKSteps tests solution(s) with the following signature and problem desc
 
 	RotateKSteps(list []int, k int)
 
-Given an list of integers and a number k that is not negative, rotate the array k times.
+Given an list of integers and a non-negative integer k, rotate the array k times.
 
 For example given {1,2,3} and 3, return {1,2,3} because:
 
