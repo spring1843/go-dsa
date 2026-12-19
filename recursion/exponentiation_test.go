@@ -8,7 +8,7 @@ TestPowerOf tests solution(s) with the following signature and problem descripti
 	func PowerOf(x, n int) int
 
 Given x and n, return x raised to the power of n in an efficient manner. For a negative n,
-return 1 divided by x raised to the power of -n, using integer division.
+return 1 divided by x raised to the power of n, using integer division.
 
 For example given x=2 and n=3 the algorithm should return 8.
 */
