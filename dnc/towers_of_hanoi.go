@@ -10,8 +10,7 @@ func TowerOfHanoi(n, start, end int) [][2]int {
 }
 
 func towerOfHanoiRecursive(n, start, end int, moves *moves) {
-	if n <= 1 {
-		*moves = append(*moves, [2]int{start, end})
+	if n < 1 {
 		return
 	}
 	other := 6 - (start + end)
