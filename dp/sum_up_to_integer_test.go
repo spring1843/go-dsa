@@ -10,6 +10,8 @@ TestSumUpToInteger tests solution(s) with the following signature and problem de
 Given a set of positive integers like {1,2,3,4,5} and non-negative integer like 7 write a
 function that returns true if there is a subset of the numbers in the list that sums up to
 the given integer and false otherwise.
+
+For example for {1,2,3,4,5} and 7 it should return true because 2+5=7 or 3+4=7.
 */
 func TestSumUpToInteger(t *testing.T) {
 	tests := []struct {
