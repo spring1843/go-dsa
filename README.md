@@ -14,6 +14,7 @@ Welcome to **Data Structures and Algorithms in Go**! 🎉 This project is design
 - Executable and comes with 100% test coverage, ensuring correctness and quality
 - Completely free, community-editable, and continuously evolving
 - Ability to study and practice in your favorite IDE, editor, or web browser
+- Also available as a book, [download the PDF](https://github.com/spring1843/go-dsa/releases/latest/download/go-dsa.pdf) from the latest release
 
 [![Random Challenge](./.github/assets/random_challenge.svg)](https://go.dev/play/p/XEUhCnHtlYF)
 
