@@ -7,7 +7,7 @@ TestSumUpToInteger tests solution(s) with the following signature and problem de
 
 	func SumUpToInteger(numbers []int, sum int) bool
 
-Given a set of positive integers like {1,2,3,4,5} and an integer like 7 write a
+Given a set of positive integers like {1,2,3,4,5} and non-negative integer like 7 write a
 function that returns true if there is a subset of the numbers in the list that sums up to
 the given integer and false otherwise.
 */
@@ -28,7 +28,6 @@ func TestSumUpToInteger(t *testing.T) {
 		{[]int{1, 5, 8, 9, 10, 20, 30}, 25, true},
 		{[]int{}, 7, false},
 		{[]int{}, 0, true},
-		{[]int{1, 2}, -1, false},
 	}
 
 	for i, test := range tests {
