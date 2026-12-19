@@ -10,7 +10,7 @@ TestSquareRoot tests solution(s) with the following signature and problem descri
 
 	func SquareRoot(number, precision int) float64
 
-Given a non-negative number and precision, return the square root of the number using the binary
+Given a non-negative integer and precision, return the square root of the number using the binary
 search algorithm.
 
 For example given 9 and 3, it should return 3.
