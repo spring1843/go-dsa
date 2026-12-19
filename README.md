@@ -2,7 +2,6 @@
 
 [![tests](https://github.com/spring1843/go-dsa/actions/workflows/tests.yaml/badge.svg)](https://github.com/spring1843/go-dsa/actions/workflows/tests.yaml)
 [![GitHub License](https://img.shields.io/badge/License-Apache%202.0-ff69b4.svg)](https://github.com/aws/karpenter/blob/main/LICENSE)
-[![Go Report Card](https://goreportcard.com/badge/github.com/spring1843/go-dsa)](https://goreportcard.com/report/github.com/spring1843/go-dsa)
 [![Coverage Report](https://coveralls.io/repos/github/spring1843/go-dsa/badge.svg?branch=main)](https://coveralls.io/github/spring1843/go-dsa?branch=main)
 [![Go Reference](https://pkg.go.dev/badge/github.com/spring1843/go-dsa.svg)](https://pkg.go.dev/github.com/spring1843/go-dsa)
 
@@ -10,11 +9,11 @@
 
 Welcome to **Data Structures and Algorithms in Go**! 🎉 This project is designed as a dynamic, hands-on resource for learning and practicing data structures and algorithms in the Go programming language.
 
+- Also available in [PDF](https://github.com/spring1843/go-dsa/releases/latest/download/go-dsa.pdf) format.
 - More than one hundred rehearsal problems, at least six problems for each of the fifteen topics
 - Executable and comes with 100% test coverage, ensuring correctness and quality
 - Completely free, community-editable, and continuously evolving
 - Ability to study and practice in your favorite IDE, editor, or web browser
-- Also available as a book, [download the PDF](https://github.com/spring1843/go-dsa/releases/latest/download/go-dsa.pdf) from the latest release
 
 [![Random Challenge](./.github/assets/random_challenge.svg)](https://go.dev/play/p/XEUhCnHtlYF)
 
