@@ -7,14 +7,17 @@ func SquareRoot(number, precision int) float64 {
 	answer := 1.0
 
 	for start <= end {
-		mid := (start + end) / 2
-		midSquare := mid * mid
-		if midSquare == number {
+		mid := start + (end-start)/2
+		if mid == 0 {
+			start = mid + 1
+			continue
+		}
+		if mid == number/mid {
 			answer = float64(mid)
 			break
 		}
 
-		if midSquare < number {
+		if mid < number/mid {
 			start = mid + 1
 			answer = float64(mid)
 		} else {
@@ -25,6 +28,9 @@ func SquareRoot(number, precision int) float64 {
 	increment := 0.1
 	for range precision {
 		for answer*answer <= float64(number) {
+			if answer+increment == answer {
+				return answer
+			}
 			answer += increment
 		}
 		answer -= increment
