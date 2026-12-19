@@ -16,9 +16,6 @@ func TestPowerOf(t *testing.T) {
 	tests := []struct {
 		x, n, result int
 	}{
-		{2, -1, 0},
-		{1, -2, 1},
-		{-1, -3, -1},
 		{1, 0, 1},
 		{1, 1, 1},
 		{1, 2, 1},
@@ -29,6 +26,9 @@ func TestPowerOf(t *testing.T) {
 		{5, 2, 25},
 		{5, 3, 125},
 		{5, 4, 625},
+		{2, -1, 0},
+		{1, -2, 1},
+		{-1, -3, -1},
 	}
 
 	for i, test := range tests {
