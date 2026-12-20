@@ -10,7 +10,8 @@ TestKClosestPointToOrigin tests solution(s) with the following signature and pro
 
 	func KClosestPointToOrigin(points [][]int, k int) [][]int
 
-Given coordination of a point on an x,y axis and an integer k, return k closest points to the origin.
+Given coordinations of points point on an x,y axis and a positive integer k that is smaller than
+the number of points, return k closest points to the origin.
 
 For example given {1,1}, {2,2}, {3,3}, {4,4} and k=2, return {1,1}, {2,2}.
 */
@@ -25,9 +26,6 @@ func TestKClosestPointToOrigin(t *testing.T) {
 		{[][]int{{10, 10}, {-10, -10}, {11, 11}, {12, 12}}, 1, [][]int{{10, 10}}},
 		{[][]int{{10, 10}, {-10, -10}, {11, 11}, {12, 12}}, 2, [][]int{{10, 10}, {-10, -10}}},
 		{[][]int{{35, 11}, {14, -12}, {50, 100}, {2, 19}, {-17, -18}, {1, 1}, {27, 22}}, 1, [][]int{{1, 1}}},
-		{[][]int{{1, 1}, {2, 2}, {3, 3}}, 5, [][]int{{1, 1}, {2, 2}, {3, 3}}},
-		{[][]int{{1, 1}, {2, 2}, {3, 3}}, -1, [][]int{}},
-		{[][]int{{1, 1}}, 0, [][]int{}},
 	}
 
 	for i, test := range tests {
