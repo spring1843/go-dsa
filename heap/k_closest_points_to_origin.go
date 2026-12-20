@@ -15,9 +15,8 @@ type (
 
 // KClosestPointToOrigin solves the problem in O(n*Log k) time and O(k) space.
 func KClosestPointToOrigin(points [][]int, k int) [][]int {
-	k = min(max(k, 0), len(points))
 	if len(points) <= 1 {
-		return points[:k]
+		return points
 	}
 	h := new(pointsHeap)
 	for _, point := range points {
