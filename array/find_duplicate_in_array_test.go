@@ -22,6 +22,7 @@ func TestFindDuplicate(t *testing.T) {
 		{[]int{1, 2, 2, 3}, 2},
 		{[]int{1, 2, 3, 2, 4, 5}, 2},
 		{[]int{3, 2, 1, 4, 5, 4}, 4},
+		{[]int{3, 1, 3, 4, 2}, 3},
 	}
 
 	for i, test := range tests {
