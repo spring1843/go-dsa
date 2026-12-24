@@ -17,7 +17,6 @@ type CircularQueue struct {
 
 // NewCircularQueue returns an empty circular queue with the given size.
 func NewCircularQueue(size int) *CircularQueue {
-	size = max(size, 0)
 	return &CircularQueue{
 		data: slices.Repeat([]int{emptyValue}, size),
 		size: size,
@@ -27,9 +26,6 @@ func NewCircularQueue(size int) *CircularQueue {
 }
 
 func (queue *CircularQueue) enqueue(n int) {
-	if queue.size == 0 {
-		return
-	}
 	queue.head = queue.nextCircularSlicePosition(queue.head)
 
 	if queue.data[queue.head] != emptyValue {
@@ -40,7 +36,7 @@ func (queue *CircularQueue) enqueue(n int) {
 }
 
 func (queue *CircularQueue) dequeue() (int, error) {
-	if queue.size == 0 || queue.data[queue.tail] == emptyValue {
+	if queue.data[queue.tail] == emptyValue {
 		return 0, ErrQueueEmpty
 	}
 
