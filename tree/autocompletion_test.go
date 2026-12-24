@@ -11,7 +11,7 @@ TestAutocompletion tests solution(s) with the following signature and problem de
 	func (t *trie) AutoComplete(word string) []string
 
 Given a dictionary of words and a word, return autocomplete suggestions from the dictionary that
-start with the given word.
+start with the given word. Each word is only lowercase letters a-z.
 
 For example given {"car","caravan","card","carpet","cap","ca"}, and the word "car", return
 {"avan","d","pet"} because they are all words that start with "car".
