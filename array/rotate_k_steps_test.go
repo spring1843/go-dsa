@@ -10,7 +10,7 @@ TestRotateKSteps tests solution(s) with the following signature and problem desc
 
 	RotateKSteps(list []int, k int)
 
-Given an list of integers and a number k, rotate the array k times.
+Given an list of integers and a non-negative integer k, rotate the array k times.
 
 For example given {1,2,3} and 3, return {1,2,3} because:
 
@@ -25,9 +25,11 @@ func TestRotateKSteps(t *testing.T) {
 		rotatedList []int
 	}{
 		{[]int{}, 0, []int{}},
+		{[]int{}, 1, []int{}},
 		{[]int{1, 2, 3}, 1, []int{3, 1, 2}},
 		{[]int{1, 2, 3}, 2, []int{2, 3, 1}},
 		{[]int{1, 2, 3}, 3, []int{1, 2, 3}},
+		{[]int{1, 2, 3}, 4, []int{3, 1, 2}},
 		{[]int{1, 2, 3, 4, 5}, 2, []int{4, 5, 1, 2, 3}},
 	}
 

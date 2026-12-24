@@ -12,6 +12,7 @@ TestInfixToPostfix tests solution(s) with the following signature and problem de
 
 Given an infix expression convert it to a postfix expression supporting the four basic arithmetic
 operations and parentheses.
+Parentheses in the expression are balanced.
 
 Infix expression is how humans typically write arithmetic expressions like 1*2+3+4*5 which
 is equivalent of (1*2) + 3 + (4*5).

@@ -5,17 +5,9 @@ func SumUpToInteger(numbers []int, sum int) bool {
 	dp := make([]bool, sum+1)
 	dp[0] = true
 
-	for i := 1; i <= sum; i++ {
-		if numbers[0] == i {
-			dp[i] = true
-		}
-	}
-
-	for i := 1; i < len(numbers); i++ {
-		for j := sum; j >= 0; j-- {
-			if !dp[j] && j >= numbers[i] {
-				dp[j] = dp[j-numbers[i]]
-			}
+	for _, number := range numbers {
+		for j := sum; j >= number; j-- {
+			dp[j] = dp[j] || dp[j-number]
 		}
 	}
 
