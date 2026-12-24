@@ -1,14 +1,18 @@
 package recursion
 
-// Multiply solves the problem in O(b) time and O(1) space.
+// Multiply solves the problem in O(Log b) time and O(Log b) space.
 func Multiply(a, b int) int {
 	if b == 0 {
 		return 0
 	}
-
-	if b < 0 {
-		return -Multiply(a, -b)
+	if b == -1 {
+		return -a
 	}
 
-	return a + Multiply(a, b-1)
+	half := Multiply(a, b>>1)
+	product := half + half
+	if b&1 == 1 {
+		product += a
+	}
+	return product
 }

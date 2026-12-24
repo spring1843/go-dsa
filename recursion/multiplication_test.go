@@ -1,6 +1,9 @@
 package recursion
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 /*
 TestMultiplication tests solution(s) with the following signature and problem description:
@@ -25,6 +28,8 @@ func TestMultiplication(t *testing.T) {
 		{3, 3, 9},
 		{3, -3, -9},
 		{-3, -3, 9},
+		{2, 100000000, 200000000},
+		{1, math.MinInt, math.MinInt},
 	}
 
 	for i, test := range tests {
