@@ -17,6 +17,9 @@ func Maze(m, n int, walls [][2]int, start, finish [2]int) string {
 		visited[i] = make([]bool, n)
 	}
 
+	if !canVisit(start[0], start[1], wallMap, visited) {
+		return ""
+	}
 	return mazeRecursive(start[0], start[1], "", wallMap, visited, finish)
 }
 
