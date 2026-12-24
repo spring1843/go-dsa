@@ -1,14 +1,17 @@
 package recursion
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 /*
 TestMultiplication tests solution(s) with the following signature and problem description:
 
 	func Multiply(a, b int) int
 
-Given two integers a and b, where the absolute value of b is small (such as at most 10,000),
-return their product using recursion and without using the multiplication operator.
+Given two integers, return their product using recursion and without using the
+multiplication operator.
 
 For example given 2 and 3 return 6.
 */
@@ -25,6 +28,8 @@ func TestMultiplication(t *testing.T) {
 		{3, 3, 9},
 		{3, -3, -9},
 		{-3, -3, 9},
+		{2, 100000000, 200000000},
+		{1, math.MinInt, math.MinInt},
 	}
 
 	for i, test := range tests {
