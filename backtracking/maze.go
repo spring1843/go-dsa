@@ -7,10 +7,6 @@ var (
 
 // Maze solves the problem in O(mn) time and O(mn) space complexity.
 func Maze(m, n int, walls [][2]int, start, finish [2]int) string {
-	if m <= 0 || n <= 0 {
-		return ""
-	}
-
 	wallMap := make(map[[2]int]bool)
 	for _, wall := range walls {
 		wallMap[wall] = true
