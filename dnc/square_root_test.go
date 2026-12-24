@@ -22,19 +22,20 @@ func TestSquareRoot(t *testing.T) {
 		solution  float64
 	}{
 		{0, 0, 0},
+		{0, 3, 0},
 		{1, 0, 1},
 		{1, 1, 1},
 		{4, 1, 2},
 		{4, 2, 1.9999999999999998},
 		{4, 3, 2},
-		{5, 3, 2},
+		{5, 3, 2.236},
 		{9, 3, 3},
 		{1 << 40, 2, 1048576},
 		{1 << 60, 7, 1073741824},
 	}
 
 	floatAlmostEquals := func(a, b float64) bool {
-		return math.Abs(a-b) <= 1e9 // Equality threshold
+		return math.Abs(a-b) <= 1e-9 // Equality threshold
 	}
 
 	for i, test := range tests {
