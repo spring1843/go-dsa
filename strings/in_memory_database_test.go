@@ -12,7 +12,7 @@ TestInMemoryDictionary tests solution(s) with the following signature and proble
 
 Write an in memory database that stores string key-value pairs and supports SET, GET, EXISTS,
 and UNSET commands. It should also allow transactions with BEGIN, COMMIT and ROLLBACK commands.
-Commands are always well formed.
+Commands are always well formed e.g. they have all their arguments and there are no typos.
 
 For example:
 
