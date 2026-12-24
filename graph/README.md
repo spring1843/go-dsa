@@ -206,6 +206,7 @@ func dfs(graph []*timedVertex) {
 }
 
 func dfsRecursive(u *timedVertex) {
+	seen[u] = struct{}{}
 	time++
 	u.discoveryTimeStart = time
 	for _, v := range u.edges {
@@ -213,7 +214,6 @@ func dfsRecursive(u *timedVertex) {
 			dfsRecursive(v)
 		}
 	}
-	seen[u] = struct{}{}
 	time++
 	u.discoveryTimeFinish = time
 }
