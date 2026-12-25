@@ -43,7 +43,8 @@ func fibonacci(n int) int {
 	if result, ok := fib[n]; ok {
 		return result
 	}
-	return fibonacci(n-1) + fibonacci(n-2)
+	fib[n] = fibonacci(n-1) + fibonacci(n-2)
+	return fib[n]
 }
 ```
 
