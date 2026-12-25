@@ -15,7 +15,7 @@ Backtracking algorithms are typically implemented in these steps:
 
 After finding a backtracking approach to a problem we can start coding by creating a driver function and a recursive function.
 
-The recursive function should receive current state of the progress as input and uses it to checks the base cases for solution completion and to make the next incremental step by recursively calling itself. The recursive function should also have a way to communicate the solution back to the driver. The driver is responsible for making the first call to the recursive function and interpreting the final solution or failure in finding it back to the caller function. Lets review an example to illustrate this process.
+The recursive function should receive the current state of the progress as input and use it to check the base cases for solution completion and to make the next incremental step by recursively calling itself. The recursive function should also have a way to communicate the solution back to the driver. The driver is responsible for making the first call to the recursive function and interpreting the final solution or failure in finding it back to the caller function. Let's review an example to illustrate this process.
 
 ```Go
 package main
@@ -52,12 +52,12 @@ To solve this problem using the backtracking technique:
 
 - Recursively iterate through each character of `text` at `textIndex` and compare it with the first character of the `pattern`:
 
-  - If they match compare every remaining character in text with every remaining character in pattern and if they are all equal then success base case condition is satisfied.
-  - If they are not equal then increment the `textIndex` repeat
+  - If they match compare every remaining character in text with every remaining character in pattern and if they are all equal then the success base case is satisfied.
+  - If they are not equal then increment the `textIndex` and repeat
 
-The driver function `Contains` prepares the first call to the recursive function by sending it all the inputs it has received and to index numbers as `textIndex` and `patternIndex` as 0.
+The driver function `Contains` prepares the first call to the recursive function by sending it all the inputs it has received and by setting both `textIndex` and `patternIndex` to 0.
 
-The recursive function `containsRecursive` then checks for base cases. If `patternIndex` equals the length of `pattern` it means every character of the pattern has been compared to a substring of text and they have all matched so the function returns true. If `textIndex`equals the length of `text` then all characters have been explored and the pattern has not been found so it returns false.
+The recursive function `containsRecursive` then checks for base cases. If `patternIndex` equals the length of `pattern` it means every character of the pattern has been compared to a substring of text and they have all matched so the function returns true. If `textIndex` equals the length of `text` then all characters have been explored and the pattern has not been found so it returns false.
 
 Then it checks to see if the character at `textIndex` in `text` matches the character at `patternIndex` in `pattern`:
 
