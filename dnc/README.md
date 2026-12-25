@@ -17,8 +17,10 @@ import "fmt"
 
 func main() {
 	list := []int{1, 2, 3, 4, 5}
-	fmt.Println(binarySearchRecursive(list, 0, len(list), 5)) // Prints 4
-	fmt.Println(binarySearchIterative(list, 5))               // Prints 4
+	fmt.Println(binarySearchRecursive(list, 0, len(list)-1, 5)) // Prints 4
+	fmt.Println(binarySearchRecursive(list, 0, len(list)-1, 6)) // Prints -1
+	fmt.Println(binarySearchIterative(list, 5))                 // Prints 4
+	fmt.Println(binarySearchIterative(list, 6))                 // Prints -1
 }
 
 func binarySearchRecursive(list []int, low, high, target int) int {
