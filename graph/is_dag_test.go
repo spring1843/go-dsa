@@ -28,6 +28,7 @@ func TestIsDAG(t *testing.T) {
 		{readmeGraphs["Figure_1_A"], true},
 		{readmeGraphs["Figure_1_B"], false},
 		{readmeGraphs["Figure_1_C"], true},
+		{chainOfDiamonds(50), true},
 	}
 
 	for i, test := range tests {
@@ -35,4 +36,14 @@ func TestIsDAG(t *testing.T) {
 			t.Fatalf("Failed case #%d. Want %v got %v", i, test.isDAG, got)
 		}
 	}
+}
+
+// chainOfDiamonds returns a graph with 2^n paths from the first vertex to the last one.
+func chainOfDiamonds(n int) [][]int {
+	graph := make([][]int, 0, 3*n+1)
+	for i := range n {
+		first := 3*i + 1
+		graph = append(graph, []int{first + 1, first + 2}, []int{first + 3}, []int{first + 3})
+	}
+	return append(graph, []int{})
 }
