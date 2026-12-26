@@ -1,40 +1,33 @@
 package graph
 
-import "math"
+import (
+	"math"
+	"slices"
+)
 
-// CheapestFlights solves the problem in O(n^2) time and O(n) space.
+// CheapestFlights solves the problem in O(k*(V+E)) time and O(V) space, where k is the number of flights allowed.
 func CheapestFlights(flights [][]int, cityCount, source, destination, maxStops int) int {
-	var (
-		cheapest   = math.MaxInt64
-		graph      = flightGraph(flights, cityCount)
-		findMinDFS func(vertex, distance, depth int)
-	)
+	cheapest := make([]int, cityCount)
+	for city := range cheapest {
+		cheapest[city] = math.MaxInt64
+	}
+	cheapest[source] = 0
 
-	findMinDFS = func(vertex, distance, depth int) {
-		if depth > maxStops+1 {
-			return
-		}
-		if vertex == destination && distance < cheapest {
-			cheapest = distance
-		}
-		for _, edge := range graph[vertex] {
-			if temp := distance + edge[1]; temp < cheapest {
-				findMinDFS(edge[0], temp, depth+1)
+	for range maxStops + 1 {
+		previous := slices.Clone(cheapest)
+		for _, flight := range flights {
+			from, to, price := flight[0], flight[1], flight[2]
+			if previous[from] != math.MaxInt64 {
+				cheapest[to] = min(cheapest[to], previous[from]+price)
 			}
 		}
+		if slices.Equal(previous, cheapest) {
+			break
+		}
 	}
 
-	findMinDFS(source, 0, 0)
-	if cheapest == math.MaxInt64 {
+	if cheapest[destination] == math.MaxInt64 {
 		return -1
 	}
-	return cheapest
-}
-
-func flightGraph(flights [][]int, cityCount int) [][][]int {
-	graph := make([][][]int, cityCount)
-	for _, flight := range flights {
-		graph[flight[0]] = append(graph[flight[0]], flight[1:])
-	}
-	return graph
+	return cheapest[destination]
 }

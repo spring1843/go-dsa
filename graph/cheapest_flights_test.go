@@ -39,6 +39,8 @@ func TestCheapestFlights(t *testing.T) {
 		{[][]int{{0, 1, 100}, {1, 2, 100}, {0, 2, 500}}, 3, 0, 2, 1, 200},
 		{[][]int{{0, 1, 100}, {1, 2, 100}}, 3, 0, 2, 0, -1},
 		{[][]int{{0, 1, 100}, {1, 2, 100}, {0, 2, 500}}, 3, 0, 2, 0, 500},
+		{layeredFlights(40), 82, 0, 81, 40, 41},
+		{[][]int{{0, 1, 1}, {1, 0, 1}}, 3, 0, 2, math.MaxInt - 1, -1},
 	}
 
 	for i, test := range tests {
@@ -47,4 +49,18 @@ func TestCheapestFlights(t *testing.T) {
 			t.Fatalf("Failed test case #%d. Want %d got %d", i, test.cheapestCost, got)
 		}
 	}
+}
+
+// layeredFlights returns flights through the given number of layers of two cities each.
+// Every city has a flight to both cities of the next layer, and the last two cities have one to the
+// destination, so there are 2^layers routes.
+func layeredFlights(layers int) [][]int {
+	flights := [][]int{{0, 1, 1}, {0, 2, 1}}
+	for city := 1; city < 2*layers-1; city += 2 {
+		for _, from := range []int{city, city + 1} {
+			flights = append(flights, []int{from, city + 2, 1}, []int{from, city + 3, 1})
+		}
+	}
+	destination := 2*layers + 1
+	return append(flights, []int{destination - 2, destination, 1}, []int{destination - 1, destination, 1})
 }
