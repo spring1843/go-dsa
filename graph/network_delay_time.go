@@ -9,7 +9,7 @@ const (
 	edgeDestination, edgeCost                    = 0, 1
 )
 
-// NetworkDelayTime solves the problem in O(n*Log n) time and O(n) space.
+// NetworkDelayTime solves the problem in O(E*Log V) time and O(V+E) space.
 func NetworkDelayTime(n, k int, edges [][3]int) int {
 	var (
 		verticesMap, edgesHeap = verticesAndEdges(edges, k)
@@ -27,8 +27,8 @@ func NetworkDelayTime(n, k int, edges [][3]int) int {
 		if len(cost) == n {
 			break
 		}
-		for _, vertex := range verticesMap[edge[edgeDestination]] {
-			edgesHeap.update(vertex[vertexSource], vertex[vertexDestination]+cost[edge[edgeDestination]])
+		for _, next := range verticesMap[edge[edgeDestination]] {
+			heap.Push(&edgesHeap, []int{next[edgeDestination], edge[edgeCost] + next[edgeCost]})
 		}
 	}
 	if len(cost) < n {
@@ -61,20 +61,4 @@ func (e *edgeMinHeap) Pop() any {
 	x := (*e)[len(*e)-1]
 	*e = (*e)[0 : len(*e)-1]
 	return x
-}
-
-// update adds an edge to the heap, or updates the cost of the edge to the same destination.
-func (e *edgeMinHeap) update(destination, cost int) {
-	i := 0
-	for i < len(*e) && (*e)[i][edgeDestination] != destination {
-		i++
-	}
-	if i == len(*e) {
-		heap.Push(e, []int{destination, cost})
-		return
-	}
-	if cost < (*e)[i][edgeCost] {
-		(*e)[i][edgeCost] = cost
-		heap.Fix(e, i)
-	}
 }
