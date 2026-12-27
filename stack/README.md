@@ -4,7 +4,7 @@ Stacks are data structures that operate on the Last-In-First-Out (LIFO) principl
 
 One way to visualize stacks is to think of a backpack where items are placed and later removed in reverse order, with the last item added to the bag being the first item removed.
 
-The following diagram shows the state of a stack of size 5 when numbers 1 to 4 are pushed to the stack and 4 numbers are popped from the stack. The outcome is reversion of the inserted numbers.
+The following diagram shows the state of a stack of size 5 when numbers 1 to 4 are pushed to the stack and 4 numbers are popped from the stack. The numbers come out in reverse order.
 
 ```ASCII
 [Figure 1] Push 1,2,3,4 to a stack and then pop 4 times.
@@ -91,9 +91,9 @@ func pop() (int, error) {
 
 ## Complexity
 
-Push and pop operations in stacks are considered O(1) operations, making them highly efficient. Additionally, many machines have built-in stack instruction sets, further increasing their performance. Stacks' unique efficiency and usefulness have solidified their place as one of the most fundamental data structures, second only to [arrays](../array).
+In the linked list example, both `push` and `pop` take O(1) time. They add or remove the last element of the list.
 
-Resizing the slice and item shifting maybe necessary in the slice implementation, hence traditionally this implementation is seen as O(n). As shown in the complexity of [queue](../queue/README.md) because of the intelligent ways Go resizes the slices this is not a problem and the slice implementation of both stack and queue in Go will perform better than the linked list implementation.
+In the slice example, `pop` shortens the slice by one element in O(1) time. The remaining elements stay in place. A `push` takes O(1) time when the slice has spare capacity. When the slice is full, [`append`](https://go.dev/blog/slices) copies all n elements to a larger array, which takes O(n) time. Over a sequence of pushes, each push takes amortized O(1) time.
 
 ## Application
 
