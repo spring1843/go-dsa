@@ -1,6 +1,9 @@
 package linkedlist
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 /*
 TestSerializeAndDeserializeLinkedList tests solution(s) with the following signature and problem description:
@@ -39,6 +42,15 @@ func TestSerializeAndDeserializeLinkedList(t *testing.T) {
 		if got != test {
 			t.Fatalf("Failed test case #%d. Want %#v got %#v", i, test, got)
 		}
+	}
+
+	const nodes = 1000
+	input := strings.Repeat("7"+separator, nodes-1) + "7"
+	allocations := testing.AllocsPerRun(10, func() {
+		Deserialize(input)
+	})
+	if allocations > nodes {
+		t.Fatalf("Deserialize allocated %.0f times for %d nodes, want at most %d", allocations, nodes, nodes)
 	}
 }
 

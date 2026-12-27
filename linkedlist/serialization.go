@@ -1,7 +1,6 @@
 package linkedlist
 
 import (
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -46,18 +45,15 @@ func Deserialize(stringRepresentation string) *Node {
 	if stringRepresentation == "" {
 		return nil
 	}
-	var cur, last *Node
-	broken := strings.Split(stringRepresentation, separator)
 
-	for _, b := range slices.Backward(broken) {
-		last = cur
-		cur = NewNode(atoi(b))
-		if last != nil {
-			cur.Next = last
-		}
+	head := new(Node)
+	tail := head
+	for value := range strings.SplitSeq(stringRepresentation, separator) {
+		tail.Next = NewNode(atoi(value))
+		tail = tail.Next
 	}
 
-	return cur
+	return head.Next
 }
 
 func atoi(number string) int {
