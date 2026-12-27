@@ -2,7 +2,7 @@ package graph
 
 import "slices"
 
-// DependencyOrder solves the problem in O(n) time and O(n) space.
+// DependencyOrder solves the problem in O(V+E) time and O(V) space.
 func DependencyOrder(graph []*VertexWithIngress) ([]*VertexWithIngress, error) {
 	sorted, err := TopologicalSort(graph)
 	if err != nil {
