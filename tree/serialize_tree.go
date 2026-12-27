@@ -23,13 +23,13 @@ type BinaryTreeNode struct {
 	Right *BinaryTreeNode
 }
 
-// Serialize serializes a given binary tree into a string.
+// Serialize solves the problem in O(n) time and O(n) space.
 func Serialize(root *BinaryTreeNode) string {
 	if root == nil {
 		return ""
 	}
 
-	result := ""
+	var serialized strings.Builder
 	queue := []*BinaryTreeNode{root}
 
 	for len(queue) > 0 {
@@ -37,13 +37,14 @@ func Serialize(root *BinaryTreeNode) string {
 		queue = queue[1:]
 
 		if node == nil {
-			result = result + nilNode + delimiter
+			serialized.WriteString(nilNode + delimiter)
 		} else {
-			result = result + strconv.Itoa(node.Val) + delimiter
+			serialized.WriteString(strconv.Itoa(node.Val) + delimiter)
 			queue = append(queue, node.Left, node.Right)
 		}
 	}
 
+	result := serialized.String()
 	for strings.HasSuffix(result, nilNode+delimiter) {
 		result = strings.TrimSuffix(result, nilNode+delimiter)
 	}
