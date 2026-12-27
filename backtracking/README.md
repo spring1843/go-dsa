@@ -46,6 +46,12 @@ func containsRecursive(text, pattern string, textIndex, patternIndex int) bool {
 
 	return containsRecursive(text, pattern, textIndex+1, 0)
 }
+
+func main() {
+	fmt.Println(Contains("abracadabra", "cad"))   // Prints true
+	fmt.Println(Contains("abracadabra", "ra"))    // Prints true
+	fmt.Println(Contains("abracadabra", "zebra")) // Prints false
+}
 ```
 
 To solve this problem using the backtracking technique:
@@ -68,7 +74,7 @@ For example for inputs `abracadabra` and `cad` it will check to see if `a` equal
 
 ## Complexity
 
-The recursive nature of backtracking has a negative effect on performance. The solution to the Sum Up to a Number in the above section for example has the time complexity of O(2^n).
+The recursive nature of backtracking has a negative effect on performance. The `Contains` example in the above section takes O(2^n) time in the worst case, where n is the length of the text. Looking for 25 letters `a` followed by a `b` in a text of 25 letters `a` takes 67,108,863 calls.
 
 The time complexity of backtracking algorithms may vary depending on the problem at hand. However, they generally require iterating through possible alternatives and checking for validity at each step. Although backtracking may be the only feasible approach to certain problems, it does not always guarantee an optimal solution. Pruning, which involves eliminating known invalid options before iterating through the alternatives, is an effective technique to improve the time complexity of backtracking algorithms.
 
