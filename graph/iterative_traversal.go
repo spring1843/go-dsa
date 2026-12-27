@@ -18,7 +18,7 @@ type (
 	}
 )
 
-// IterativeTraversal solves the problem in O(n) time and O(n) space.
+// IterativeTraversal solves the problem in O(V+E) time and O(V+E) space.
 func IterativeTraversal(graph []*Vertex) ([]int, []int) {
 	dfs := traverseAllNodes(new(stack), graph)
 	bfs := traverseAllNodes(new(queue), graph)

@@ -20,7 +20,7 @@ type VertexWithIngress struct {
 // ErrNotADAG occurs when a graph is not a Direct Acyclic Graph - DAG.
 var ErrNotADAG = errors.New("graph is not a Direct Acyclic Graph - DAG")
 
-// TopologicalSort solves the problem in O(n) time and O(n) space.
+// TopologicalSort solves the problem in O(V+E) time and O(V) space.
 func TopologicalSort(graph []*VertexWithIngress) ([]*VertexWithIngress, error) {
 	var (
 		output = []*VertexWithIngress{}
