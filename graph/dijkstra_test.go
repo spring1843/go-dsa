@@ -32,7 +32,7 @@ field of the node.
 	    (1) ↑ (2) ↗ (1)
 		    1 ──→ 3
 
-For the above graph, the shortest paths for each node are {0, 1, 3, 5, 8}.
+For the above graph, the shortest paths for each node are {0, 1, 2, 3, 4}.
 */
 func TestDijkstra(t *testing.T) {
 	tests := []*dijkstraTestCase{
@@ -55,6 +55,10 @@ func TestDijkstra(t *testing.T) {
 		{
 			graph:     newGraph(6),
 			distances: []int{0, 1, 3, 4, 6, 10},
+		},
+		{
+			graph:     newGraph(4),
+			distances: []int{0, 1, 3, 2},
 		},
 	}
 	addEdges(tests)
@@ -97,4 +101,8 @@ func addEdges(tests []*dijkstraTestCase) {
 	tests[4].graph[2].edges = []*weightedEdge{{edge: tests[4].graph[3], weight: 1}, {edge: tests[4].graph[4], weight: 3}}
 	tests[4].graph[3].edges = []*weightedEdge{{edge: tests[4].graph[4], weight: 2}, {edge: tests[4].graph[1], weight: 1}}
 	tests[4].graph[4].edges = []*weightedEdge{{edge: tests[4].graph[5], weight: 4}}
+
+	tests[5].graph[0].edges = []*weightedEdge{{edge: tests[5].graph[1], weight: 1}, {edge: tests[5].graph[2], weight: 10}, {edge: tests[5].graph[3], weight: 11}}
+	tests[5].graph[1].edges = []*weightedEdge{{edge: tests[5].graph[2], weight: 8}, {edge: tests[5].graph[3], weight: 1}}
+	tests[5].graph[3].edges = []*weightedEdge{{edge: tests[5].graph[2], weight: 1}}
 }
