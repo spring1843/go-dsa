@@ -2,27 +2,30 @@ package graph
 
 // IsDAG solves the problem in O(V+E) time and O(V) space.
 func IsDAG(graph []*Vertex) bool {
+	path := make(map[*Vertex]struct{})
+	finished := make(map[*Vertex]struct{})
 	for _, vertex := range graph {
-		visited := make(map[*Vertex]struct{})
-		visited[vertex] = struct{}{}
-		if hasCycle(vertex, visited) {
+		if hasCycle(vertex, path, finished) {
 			return false
 		}
 	}
 	return true
 }
 
-func hasCycle(vertex *Vertex, visited map[*Vertex]struct{}) bool {
+func hasCycle(vertex *Vertex, path, finished map[*Vertex]struct{}) bool {
+	if _, ok := path[vertex]; ok {
+		return true
+	}
+	if _, ok := finished[vertex]; ok {
+		return false
+	}
+	path[vertex] = struct{}{}
 	for _, neighbor := range vertex.Edges {
-		if _, ok := visited[neighbor]; !ok {
-			visited[neighbor] = struct{}{}
-			if hasCycle(neighbor, visited) {
-				return true
-			}
-			delete(visited, neighbor)
-		} else {
+		if hasCycle(neighbor, path, finished) {
 			return true
 		}
 	}
+	delete(path, vertex)
+	finished[vertex] = struct{}{}
 	return false
 }
