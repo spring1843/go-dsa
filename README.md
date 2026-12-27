@@ -1,7 +1,7 @@
 # Data Structures and Algorithms in Go 🚀
 
 [![tests](https://github.com/spring1843/go-dsa/actions/workflows/tests.yaml/badge.svg)](https://github.com/spring1843/go-dsa/actions/workflows/tests.yaml)
-[![GitHub License](https://img.shields.io/badge/License-Apache%202.0-ff69b4.svg)](https://github.com/aws/karpenter/blob/main/LICENSE)
+[![GitHub License](https://img.shields.io/badge/License-Apache%202.0-ff69b4.svg)](https://github.com/spring1843/go-dsa/blob/main/LICENSE)
 [![Coverage Report](https://coveralls.io/repos/github/spring1843/go-dsa/badge.svg?branch=main)](https://coveralls.io/github/spring1843/go-dsa?branch=main)
 [![Go Reference](https://pkg.go.dev/badge/github.com/spring1843/go-dsa.svg)](https://pkg.go.dev/github.com/spring1843/go-dsa)
 
@@ -64,7 +64,7 @@ Welcome to **Data Structures and Algorithms in Go**! 🎉 This project is design
   - [Hash Tables](./hashtable/README.md)
     - [Find Missing Number](./hashtable/missing_number_test.go)
     - [List Elements Summing Up to K](./hashtable/sum_up_to_k_test.go)
-    - [Fastest Way to Cut a Brick Wall](./hashtable/find_anagrams_test.go)
+    - [Fastest Way to Cut a Brick Wall](./hashtable/cut_brick_wall_test.go)
     - [Smallest Missing Positive Integer](./hashtable/smallest_missing_positive_integer_test.go)
     - [Find Anagrams](./hashtable/find_anagrams_test.go)
     - [Find Max Points on the Same Line](./hashtable/max_points_on_line_test.go)
