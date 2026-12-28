@@ -71,7 +71,7 @@ t│   .
 
 To understand the big O notation, let us focus on time complexity and specifically examine the O(n) diagram. This diagram depicts a decline in algorithm performance as the input size increases. In contrast, the O(1) diagram represents an algorithm that consistently performs in constant time, with input size having no impact on its efficiency. Consequently, the latter algorithm generally outperforms the former.
 
-However, it is essential to note that this is not always the case. A O(1) algorithm with a single time-consuming operation might be slower than a O(n) algorithm with multiple operations if the single operation in the first algorithm requires more time to complete than the collective operations in the second algorithm.
+However, it is essential to note that this is not always the case. An O(1) algorithm with a single time-consuming operation might be slower than an O(n) algorithm with multiple operations if the single operation in the first algorithm requires more time to complete than the collective operations in the second algorithm.
 
 The Big O notation of an algorithm can be simplified using the following two rules:
 
@@ -110,7 +110,7 @@ Linear time complexity is considered favorable when an algorithm traverses every
 
 ### O(n*Log n)
 
-The time complexity of O(n*Log n) is commonly observed when it is necessary to iterate through all inputs and simultaneously yield an outcome through an efficient operation. Sorting is a common example. It is impossible to sort items faster than O(n*Log n). Examples:
+The time complexity of O(n*Log n) is commonly observed when it is necessary to iterate through all inputs and simultaneously yield an outcome through an efficient operation. Sorting is a common example. It is impossible to sort items faster than O(n*Log n) by comparing them. Examples:
 
 - [Merge Sort](./dnc/merge_sort.go)
 - [Quick Sort](./dnc/quick_sort.go)
@@ -137,7 +137,7 @@ Exponential complexity is considered highly undesirable but represents only the 
 
 ### Factorial O(n!)
 
-Factorial time complexity represents the most severe time complexity for an algorithm. Understanding the scale of factorials is crucial, as even the estimated total number of atoms in the universe, which is approximately 10^80, is smaller than the factorial of 57. Example:
+Factorial time complexity represents the most severe time complexity for an algorithm. Understanding the scale of factorials is crucial, as even the estimated total number of atoms in the universe, which is approximately 10^80, is smaller than the factorial of 59. Example:
 
 - [N queens](./backtracking/n_queens.go)
 - [Permutations](./backtracking/permutations.go)
