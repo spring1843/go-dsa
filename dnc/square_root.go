@@ -2,6 +2,9 @@ package dnc
 
 // SquareRoot solves the problem in O(Log n) time and O(1) space.
 func SquareRoot(number, precision int) float64 {
+	if number == 0 {
+		return 0
+	}
 	start := 0
 	end := number
 	answer := 1.0
