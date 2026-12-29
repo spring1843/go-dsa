@@ -1,12 +1,12 @@
 # Array
 
-Arrays are a fundamental and essential data structure in computer science. They consist of a fixed-size contiguous memory block and offer O(1) read and write time complexity. In Go Like most other programming languages arrays are a built-in data type.
+Arrays are a fundamental and essential data structure in computer science. They consist of a fixed-size contiguous memory block and offer O(1) read and write time complexity. In Go, like in most other programming languages, arrays are a built-in data type.
 
 To provide a real-world analogy, consider an array of athletes preparing for a sprinting match. Each athlete occupies a specific position within the array, typically denoted as 1, 2,…, n. While it is technically possible for each athlete to be in a different position, the positions generally carry some form of significance, such as alphabetical order or seniority within the sport.
 
 ## Implementation
 
-In the Go programming language, [arrays](https://go.dev/blog/slices) are considered values rather than pointers and represent the entirety of the array. Whenever an array is passed to a function, a copy is created, resulting in additional memory usage. To avoid this, it is possible to pass a pointer to an array, or use slices instead. The size of the array is constant and it must be known at compile time, and there is no need to use the built-in `make` function when defining arrays.
+In the Go programming language, [arrays](https://go.dev/blog/slices) are considered values rather than pointers and represent the entirety of the array. Whenever an array is passed to a function, a copy is created, resulting in additional memory usage. To avoid this, it is possible to pass a pointer to an array, or use slices instead. The size of the array is constant and it must be known at compile time. The built-in `make` function only works with slices, maps, and channels, not with arrays.
 
 ```Go
 package main
@@ -53,7 +53,7 @@ func main() {
 }
 ```
 
-Slice expressions in the form of input[low:high] can be used to manipulate slices or access their elements
+Slice expressions in the form of input[low:high] can be used to manipulate slices or access their elements.
 
 ```Go
 package main
@@ -61,7 +61,7 @@ package main
 import "fmt"
 
 func main() {
-    // Initialize a slice with 6 elements.
+	// Initialize a slice with 6 elements.
 	nums := []int{1, 2, 3, 4, 5, 6}
 	nums = nums[:len(nums)-1] // Drop the last element
 	nums = nums[1:]           // Drop the first element
@@ -82,7 +82,7 @@ Addition and deletion operations are O(n) operations in Arrays. Removing an elem
 
 ## Application
 
-Arrays are used wherever sequential data or more than one piece of data is needed. The fast read and write access to a given element makes arrays suitable for implementing over other data structures such as [strings](../strings), [stacks](../stack), [queues](../queue), and [hash tables](../hashtable).
+Arrays are used wherever sequential data or more than one piece of data is needed. The fast read and write access to a given element makes arrays suitable for implementing other data structures such as [strings](../strings), [stacks](../stack), [queues](../queue), and [hash tables](../hashtable).
 
 ## Rehearsal
 
