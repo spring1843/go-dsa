@@ -5,7 +5,7 @@ func FindDuplicate(list []int) int {
 	for _, item := range list {
 		itemIndex := abs(item) - 1
 		if list[itemIndex] < 0 {
-			return item
+			return abs(item)
 		}
 		list[itemIndex] *= -1
 	}
