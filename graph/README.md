@@ -100,7 +100,6 @@ package main
 import (
 	"container/list"
 	"fmt"
-	"log"
 )
 
 type vertexWithDistance struct {
@@ -110,46 +109,30 @@ type vertexWithDistance struct {
 	distance int
 }
 
-func bfsRecursive(source *vertexWithDistance, distance int) {
-	source.distance = distance
-	for _, edge := range source.edges {
-		bfsRecursive(edge, distance+1)
-	}
-}
-
 func bfsIterative(source *vertexWithDistance) {
-	distance := 0
-	seen := make(map[*vertexWithDistance]struct{})
+	seen := map[*vertexWithDistance]struct{}{source: {}}
 	queue := list.New()
 	queue.PushBack(source)
 
 	for queue.Len() != 0 {
 		tmp := queue.Remove(queue.Front()).(*vertexWithDistance)
-		distance++
 		for _, v := range tmp.edges {
 			if _, ok := seen[v]; ok {
 				continue
 			}
 			seen[v] = struct{}{}
-			v.distance = distance
+			v.distance = tmp.distance + 1
 			queue.PushBack(v)
 		}
 	}
 }
 
 func main() {
-	graph1 := makeGraph()
-	bfsIterative(graph1[0])
+	graph := makeGraph()
+	bfsIterative(graph[0])
 
-	graph2 := makeGraph()
-	bfsRecursive(graph2[0], 0)
-
-	for i, vertex := range graph1 {
-		if vertex.distance == graph2[i].distance {
-			fmt.Printf("vertex val: %d, distance: %d\n", vertex.val, vertex.distance)
-		} else {
-			log.Fatal("mismatch between iterative and recursive")
-		}
+	for _, vertex := range graph {
+		fmt.Printf("vertex val: %d, distance: %d\n", vertex.val, vertex.distance)
 	}
 }
 
