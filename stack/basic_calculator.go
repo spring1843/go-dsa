@@ -2,6 +2,7 @@ package stack
 
 import (
 	"errors"
+	"strings"
 )
 
 type evaluation struct {
@@ -22,34 +23,34 @@ func BasicCalculator(input string) (float64, error) {
 
 func toInfix(input string) []string {
 	var (
-		curNum string
+		curNum strings.Builder
 		infix  []string
 	)
 
 	for _, r := range input {
 		char := string(r)
 		if _, ok := operators[char]; ok {
-			if curNum != "" {
-				infix = append(infix, curNum)
-				curNum = ""
+			if curNum.Len() > 0 {
+				infix = append(infix, curNum.String())
+				curNum.Reset()
 			}
 			infix = append(infix, char)
 			continue
 		}
 
 		if char == openParenthesis || char == closeParenthesis {
-			if curNum != "" {
-				infix = append(infix, curNum)
-				curNum = ""
+			if curNum.Len() > 0 {
+				infix = append(infix, curNum.String())
+				curNum.Reset()
 			}
 			infix = append(infix, char)
 			continue
 		}
-		curNum += char
+		curNum.WriteString(char)
 	}
 
-	if curNum != "" {
-		infix = append(infix, curNum)
+	if curNum.Len() > 0 {
+		infix = append(infix, curNum.String())
 	}
 
 	return infix
