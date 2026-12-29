@@ -1,8 +1,8 @@
 # Trees
 
-A collection of zero or more nodes in which root, a distinguished node, is connected to all subtrees via a directed edge. In the real world, trees are like real trees but upside down.
+A tree is a collection of zero or more nodes in which root, a distinguished node, is connected to all subtrees via a directed edge. It looks like a real tree that is upside down.
 
-Traversing a tree means exploring every node in a tree and performing some work on it. Picking the right order in which nodes are explored is key to efficiently solving a problem. The three main ways of traversing a tree are shown in Figure-1.
+Traversing a tree means exploring every node in a tree and performing some work on it. Picking the right order in which nodes are explored is key to efficiently solving a problem. The three main ways of traversing a tree are shown in Figure 1.
 
 ```ASCII
 [Figure 1] Tree traversals - Full Binary Search Tree Example
@@ -32,7 +32,7 @@ There are many types of trees. Some important tree types include:
   2  5  6     2     6	 / \	  *     +         1 2 3
  / \   / \     \   /	3   4    / \   / \	A 0 0 0
 3   4 7   8  	3 5	    	5   5 2   2	B 1 0 0
-						C 1 1 0
+						C 1 0 0
     (A)	        (B)	 (C)	    (D)		D 1 1 1
 ```
 
@@ -48,7 +48,7 @@ The time complexity of operations such as Search, Deletion, Insertion, and findi
 
 ## AVL - Height Balanced BST
 
-An AVL tree is a height-balanced binary search tree has a height of O(Log n), and its left and right subtrees of all nodes have equal heights. AVL stands for the name of the people who came up with the idea.
+An AVL tree is a height-balanced binary search tree. The heights of the left and right subtrees of every node differ by at most one, so the height of the tree is O(Log n). AVL stands for the name of the people who came up with the idea.
 
 To maintain balance after an insertion, a single rotation is needed if the insertion is on the outer side, either left-left or right-right, while a double rotation is required if the insertion is on the inner side, either left-right or right-left.
 
@@ -62,7 +62,7 @@ A Trie, also known as a prefix tree, is a tree data structure commonly used for 
 
 ### Trie Complexity
 
-Insertion and Search are done in O(K), where K is the length word length.
+Insertion and Search are done in O(K), where K is the word length.
 
 ## Application
 
