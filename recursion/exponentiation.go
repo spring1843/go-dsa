@@ -1,6 +1,6 @@
 package recursion
 
-// PowerOf solves the problem in O(log(n)) time and O(1) space.
+// PowerOf solves the problem in O(Log n) time and O(Log n) space.
 func PowerOf(x, n int) int {
 	if n < 0 {
 		return 1 / PowerOf(x, -n)
