@@ -1,6 +1,6 @@
 # Hash Table
 
-Hash tables are a fundamental data structure that operates based on key-value pairs and enables constant-time operations for lookup, insertion, and deletion. Hash tables use immutable keys that can be strings or integers among other things. The following diagram shows a hash table that has integer keys and string values.
+Hash tables store key-value pairs and support lookup, insertion, and deletion in constant time on average. Hash tables use immutable keys that can be strings or integers among other things. The following diagram shows a hash table that has integer keys and string values.
 
 ```ASCII
 [Figure 1] Hash table with integer keys and string values
@@ -82,11 +82,11 @@ In the above example the `struct{}` in `map[*person]struct{}` makes this map all
 
 ## Complexity
 
-Hash tables provide O(1) time complexity for inserting, deletion, and searching operations. The space complexity of a hash table depends on what is being stored.
+Hash tables take O(1) time on average for insertion, deletion, and search. In the worst case, when many keys collide, these operations can take O(n) time. A hash table with n entries uses O(n) space.
 
 ## Application
 
-When there is no need to preserve the order of data, hash tables are used for fast O(1) reads and writes. This performance advantage makes hash tables more suitable than [Arrays](../array) and [Binary Search Trees](../tree).
+When there is no need to preserve the order of data, hash tables support reads and writes in O(1) time on average. This performance advantage makes hash tables more suitable than [Arrays](../array) and [Binary Search Trees](../tree).
 
 Compilers use hash tables to generate a symbol table to keep track of variable declarations.
 
