@@ -4,9 +4,9 @@ Queues are data structures that operate on the principle of First-In-First-Out (
 
 In the real world, queues are formed when a first-come, first-served service is provided, such as at highway toll booths.
 
-Another variation of queues is the double-ended queue, which allows for dequeuing from both ends, facilitating both FIFO and LIFO (Last In, First Out) data structures.
+A double-ended queue allows enqueuing and dequeuing at both ends, so it supports both FIFO and Last-In-First-Out (LIFO) behavior.
 
-The following diagram shows the state of a queue of size 5 when numbers 1 to 4 are enqueued and then 4 enqueues happen. The outcome is 4 numbers extracted in the same order they were inserted.
+The following diagram shows the state of a queue of size 5 when numbers 1 to 4 are enqueued, followed by four dequeues. The outcome is 4 numbers extracted in the same order they were inserted.
 
 ```ASCII
 [Figure 1] Enqueue 1,2,3,4 to a queue and then dequeue 4 times
@@ -110,7 +110,7 @@ func dequeue() (int, error) {
 
 Enqueue and dequeue operations both perform in O(1) times in the linked list implementation. In other traditional languages like C the linked list approach is considered to be faster than the slice approach because both enqueue and dequeue operations are O(n) due to the slice size change. In Go however slices are managed intelligently behind the scene and perform very well for just about all purposes.
 
-We can use Go's built-in benchmarking tooling to see which implementation is faster. This is done in [slice_vs_linked_list_bench_test.go](./slice_vs_linked_list_bench_test.go). It can be executed by running `go test -bench=. -test.benchmem` in this directory. The output shows that the slice implementation is almost seven times faster.
+We can use Go's built-in benchmarking tooling to see which implementation is faster. This is done in [slice_vs_linked_list_bench_test.go](./slice_vs_linked_list_bench_test.go). It can be executed by running `go test -bench=. -test.benchmem` in this directory. The output shows that the slice implementation is about seven times faster.
 
 ```Shell
 pkg: github.com/spring1843/go-dsa/queue
@@ -122,7 +122,7 @@ ok      github.com/spring1843/go-dsa/queue      3.775s
 
 ## Application
 
-Queues are widely utilized in solving graph-related problems and managing capacity in various contexts, such as printers, where tasks are processed in the order of arrival. They are also utilized in situations where a first-come-first-serve approach is necessary.
+Queues are widely utilized in solving graph-related problems and managing capacity in various contexts, such as printers, where tasks are processed in the order of arrival. They are also utilized in situations where a first-come, first-served approach is necessary.
 
 ## Rehearsal
 
