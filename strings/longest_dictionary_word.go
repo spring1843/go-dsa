@@ -1,6 +1,6 @@
 package strings
 
-// LongestDictionaryWordContainingKey solves the problem in O(n) time and O(1) space.
+// LongestDictionaryWordContainingKey solves the problem in O(n*k) time and O(1) space, where n is the number of words and k is the maximum number of letters in a word.
 func LongestDictionaryWordContainingKey(key string, dic []string) string {
 	keyNum := hash(key)
 	longest := ""

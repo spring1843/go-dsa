@@ -10,7 +10,7 @@ type vertex struct {
 
 var graph = make(map[string]*vertex)
 
-// WordLadder solves the problem in O(n^2) time and O(n) space.
+// WordLadder solves the problem in O(n^2*k) time and O(n*k) space, where n is the number of words and k is the number of letters in each word.
 func WordLadder(start, end string, dic []string) int {
 	graph = make(map[string]*vertex)
 

@@ -1,6 +1,6 @@
 package dp
 
-// WordDistance solves the problem in O(n^2) time and O(n^2) space.
+// WordDistance solves the problem in O(m*n) time and O(m*n) space, where m and n are the lengths of input1 and input2.
 func WordDistance(input1, input2 string) int {
 	dp := createDP(input2, input1)
 	for i := 1; i <= len(input1); i++ {

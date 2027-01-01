@@ -2,7 +2,7 @@ package hashtable
 
 import "slices"
 
-// FindAnagrams solves the problem in O(n*Log n) time and O(n) space.
+// FindAnagrams solves the problem in O(n*k*Log k) time and O(n*k) space, where n is the number of words and k is the maximum number of letters in a word.
 func FindAnagrams(words []string) [][]string {
 	anagrams := make(map[string][]string)
 	for _, word := range words {
